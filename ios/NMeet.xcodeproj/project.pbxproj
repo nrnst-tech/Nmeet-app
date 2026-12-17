@@ -8,15 +8,28 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		54CEEBC5B7E6F03061CE0CC0 /* libPods-NMeet.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CC697C08E95CB2BABAFB7B47 /* libPods-NMeet.a */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		94F7C9B714A718310DA6BE9C /* ReactHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 512EBECF5434FD7A6AF7C967 /* ReactHeaders */;};
-		17CA21E30A8FFCB9D0FC1E35 /* ReactNativeHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 920F69A9DF98D37C8308D020 /* ReactNativeHeaders */;};
-		69A7AB74931112BD2779B631 /* ReactNativeDependenciesHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */;};
-		D6BD17EA9023C9F39246B71F /* Autolinked in Frameworks */ = {isa = PBXBuildFile; productRef = 3AFDEFB917B01458307FDE0A /* Autolinked */;};
-		3F1E298E4A2D7CA403A328B5 /* ReactCodegen in Frameworks */ = {isa = PBXBuildFile; productRef = 947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */;};
-		50A8621D202A6CFB97E2C1B5 /* ReactAppDependencyProvider in Frameworks */ = {isa = PBXBuildFile; productRef = F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */;};
+		ABB3237900C5505F3CA67CC3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		F00000011A68108700A75B9A /* OpenSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000011A68108700A75B9A /* OpenSans-Bold.ttf */; };
+		F00000021A68108700A75B9A /* OpenSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000021A68108700A75B9A /* OpenSans-BoldItalic.ttf */; };
+		F00000031A68108700A75B9A /* OpenSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000031A68108700A75B9A /* OpenSans-ExtraBold.ttf */; };
+		F00000041A68108700A75B9A /* OpenSans-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000041A68108700A75B9A /* OpenSans-ExtraBoldItalic.ttf */; };
+		F00000051A68108700A75B9A /* OpenSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000051A68108700A75B9A /* OpenSans-Italic.ttf */; };
+		F00000061A68108700A75B9A /* OpenSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000061A68108700A75B9A /* OpenSans-Light.ttf */; };
+		F00000071A68108700A75B9A /* OpenSans-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000071A68108700A75B9A /* OpenSans-LightItalic.ttf */; };
+		F00000081A68108700A75B9A /* OpenSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000081A68108700A75B9A /* OpenSans-Medium.ttf */; };
+		F00000091A68108700A75B9A /* OpenSans-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000091A68108700A75B9A /* OpenSans-MediumItalic.ttf */; };
+		F00000101A68108700A75B9A /* OpenSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000101A68108700A75B9A /* OpenSans-Regular.ttf */; };
+		F00000111A68108700A75B9A /* OpenSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000111A68108700A75B9A /* OpenSans-SemiBold.ttf */; };
+		F00000121A68108700A75B9A /* OpenSans-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000121A68108700A75B9A /* OpenSans-SemiBoldItalic.ttf */; };
+		F00000131A68108700A75B9A /* OpenSans_Condensed-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000131A68108700A75B9A /* OpenSans_Condensed-Bold.ttf */; };
+		F00000141A68108700A75B9A /* OpenSans_Condensed-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000141A68108700A75B9A /* OpenSans_Condensed-Light.ttf */; };
+		F00000151A68108700A75B9A /* OpenSans_SemiCondensed-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000151A68108700A75B9A /* OpenSans_SemiCondensed-BoldItalic.ttf */; };
+		F00000161A68108700A75B9A /* OpenSans_SemiCondensed-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000161A68108700A75B9A /* OpenSans_SemiCondensed-Light.ttf */; };
+		F00000171A68108700A75B9A /* OpenSans_SemiCondensed-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F10000171A68108700A75B9A /* OpenSans_SemiCondensed-LightItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,13 +40,26 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = NMeet/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = NMeet/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = NMeet/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = text.xcconfig;
-			name = ReactNativeSPM.xcconfig;
-			path = ReactNativeSPM/ReactNativeSPM.xcconfig;
-			sourceTree = SOURCE_ROOT;
-		};
+		8BE0CA1477C84D59B562AE38 /* Pods-NMeet.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NMeet.release.xcconfig"; path = "Target Support Files/Pods-NMeet/Pods-NMeet.release.xcconfig"; sourceTree = "<group>"; };
+		CC697C08E95CB2BABAFB7B47 /* libPods-NMeet.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-NMeet.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CED7A5913E76037825356A16 /* Pods-NMeet.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NMeet.debug.xcconfig"; path = "Target Support Files/Pods-NMeet/Pods-NMeet.debug.xcconfig"; sourceTree = "<group>"; };
+		F10000011A68108700A75B9A /* OpenSans-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-Bold.ttf"; path = "../src/fonts/OpenSans-Bold.ttf"; sourceTree = "<group>"; };
+		F10000021A68108700A75B9A /* OpenSans-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-BoldItalic.ttf"; path = "../src/fonts/OpenSans-BoldItalic.ttf"; sourceTree = "<group>"; };
+		F10000031A68108700A75B9A /* OpenSans-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-ExtraBold.ttf"; path = "../src/fonts/OpenSans-ExtraBold.ttf"; sourceTree = "<group>"; };
+		F10000041A68108700A75B9A /* OpenSans-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-ExtraBoldItalic.ttf"; path = "../src/fonts/OpenSans-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		F10000051A68108700A75B9A /* OpenSans-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-Italic.ttf"; path = "../src/fonts/OpenSans-Italic.ttf"; sourceTree = "<group>"; };
+		F10000061A68108700A75B9A /* OpenSans-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-Light.ttf"; path = "../src/fonts/OpenSans-Light.ttf"; sourceTree = "<group>"; };
+		F10000071A68108700A75B9A /* OpenSans-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-LightItalic.ttf"; path = "../src/fonts/OpenSans-LightItalic.ttf"; sourceTree = "<group>"; };
+		F10000081A68108700A75B9A /* OpenSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-Medium.ttf"; path = "../src/fonts/OpenSans-Medium.ttf"; sourceTree = "<group>"; };
+		F10000091A68108700A75B9A /* OpenSans-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-MediumItalic.ttf"; path = "../src/fonts/OpenSans-MediumItalic.ttf"; sourceTree = "<group>"; };
+		F10000101A68108700A75B9A /* OpenSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-Regular.ttf"; path = "../src/fonts/OpenSans-Regular.ttf"; sourceTree = "<group>"; };
+		F10000111A68108700A75B9A /* OpenSans-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-SemiBold.ttf"; path = "../src/fonts/OpenSans-SemiBold.ttf"; sourceTree = "<group>"; };
+		F10000121A68108700A75B9A /* OpenSans-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-SemiBoldItalic.ttf"; path = "../src/fonts/OpenSans-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		F10000131A68108700A75B9A /* OpenSans_Condensed-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans_Condensed-Bold.ttf"; path = "../src/fonts/OpenSans_Condensed-Bold.ttf"; sourceTree = "<group>"; };
+		F10000141A68108700A75B9A /* OpenSans_Condensed-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans_Condensed-Light.ttf"; path = "../src/fonts/OpenSans_Condensed-Light.ttf"; sourceTree = "<group>"; };
+		F10000151A68108700A75B9A /* OpenSans_SemiCondensed-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans_SemiCondensed-BoldItalic.ttf"; path = "../src/fonts/OpenSans_SemiCondensed-BoldItalic.ttf"; sourceTree = "<group>"; };
+		F10000161A68108700A75B9A /* OpenSans_SemiCondensed-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans_SemiCondensed-Light.ttf"; path = "../src/fonts/OpenSans_SemiCondensed-Light.ttf"; sourceTree = "<group>"; };
+		F10000171A68108700A75B9A /* OpenSans_SemiCondensed-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans_SemiCondensed-LightItalic.ttf"; path = "../src/fonts/OpenSans_SemiCondensed-LightItalic.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,12 +67,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				94F7C9B714A718310DA6BE9C /* ReactHeaders in Frameworks */,
-				17CA21E30A8FFCB9D0FC1E35 /* ReactNativeHeaders in Frameworks */,
-				69A7AB74931112BD2779B631 /* ReactNativeDependenciesHeaders in Frameworks */,
-				D6BD17EA9023C9F39246B71F /* Autolinked in Frameworks */,
-				3F1E298E4A2D7CA403A328B5 /* ReactCodegen in Frameworks */,
-				50A8621D202A6CFB97E2C1B5 /* ReactAppDependencyProvider in Frameworks */,
+				54CEEBC5B7E6F03061CE0CC0 /* libPods-NMeet.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,8 +90,18 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				CC697C08E95CB2BABAFB7B47 /* libPods-NMeet.a */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		684337CD2756E794FD7F9186 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				CED7A5913E76037825356A16 /* Pods-NMeet.debug.xcconfig */,
+				8BE0CA1477C84D59B562AE38 /* Pods-NMeet.release.xcconfig */,
+			);
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -87,7 +118,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */,
+				F20000011A68108700A75B9A /* Resources */,
+				684337CD2756E794FD7F9186 /* Pods */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -102,27 +134,44 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		F20000011A68108700A75B9A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F10000011A68108700A75B9A /* OpenSans-Bold.ttf */,
+				F10000021A68108700A75B9A /* OpenSans-BoldItalic.ttf */,
+				F10000031A68108700A75B9A /* OpenSans-ExtraBold.ttf */,
+				F10000041A68108700A75B9A /* OpenSans-ExtraBoldItalic.ttf */,
+				F10000051A68108700A75B9A /* OpenSans-Italic.ttf */,
+				F10000061A68108700A75B9A /* OpenSans-Light.ttf */,
+				F10000071A68108700A75B9A /* OpenSans-LightItalic.ttf */,
+				F10000081A68108700A75B9A /* OpenSans-Medium.ttf */,
+				F10000091A68108700A75B9A /* OpenSans-MediumItalic.ttf */,
+				F10000101A68108700A75B9A /* OpenSans-Regular.ttf */,
+				F10000111A68108700A75B9A /* OpenSans-SemiBold.ttf */,
+				F10000121A68108700A75B9A /* OpenSans-SemiBoldItalic.ttf */,
+				F10000131A68108700A75B9A /* OpenSans_Condensed-Bold.ttf */,
+				F10000141A68108700A75B9A /* OpenSans_Condensed-Light.ttf */,
+				F10000151A68108700A75B9A /* OpenSans_SemiCondensed-BoldItalic.ttf */,
+				F10000161A68108700A75B9A /* OpenSans_SemiCondensed-Light.ttf */,
+				F10000171A68108700A75B9A /* OpenSans_SemiCondensed-LightItalic.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		13B07F861A680F5B00A75B9A /* NMeet */ = {
-			packageProductDependencies = (
-				512EBECF5434FD7A6AF7C967 /* ReactHeaders */,
-				920F69A9DF98D37C8308D020 /* ReactNativeHeaders */,
-				8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */,
-				3AFDEFB917B01458307FDE0A /* Autolinked */,
-				947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */,
-				F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */,
-			);
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "NMeet" */;
 			buildPhases = (
-				658A88AFBFD620F8BC6F91BA /* Sync SPM Autolinking */,
+				A2B6F9603AE19730D4AED4FB /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
-				B174F870C259554596A4373B /* Embed React Native Flavored Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
+				052AE10B58BDBEA18950A994 /* [CP] Embed Pods Frameworks */,
+				A663483AD7D623BB2AB01925 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -137,11 +186,6 @@
 
 /* Begin PBXProject section */
 		83CBB9F71A601CBA00E9B192 /* Project object */ = {
-			packageReferences = (
-				27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */,
-				C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "build/generated/autolinking" */,
-				A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */,
-			);
 			isa = PBXProject;
 			attributes = {
 				LastUpgradeCheck = 1210;
@@ -176,6 +220,24 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				F00000011A68108700A75B9A /* OpenSans-Bold.ttf in Resources */,
+				F00000021A68108700A75B9A /* OpenSans-BoldItalic.ttf in Resources */,
+				F00000031A68108700A75B9A /* OpenSans-ExtraBold.ttf in Resources */,
+				F00000041A68108700A75B9A /* OpenSans-ExtraBoldItalic.ttf in Resources */,
+				F00000051A68108700A75B9A /* OpenSans-Italic.ttf in Resources */,
+				F00000061A68108700A75B9A /* OpenSans-Light.ttf in Resources */,
+				F00000071A68108700A75B9A /* OpenSans-LightItalic.ttf in Resources */,
+				F00000081A68108700A75B9A /* OpenSans-Medium.ttf in Resources */,
+				F00000091A68108700A75B9A /* OpenSans-MediumItalic.ttf in Resources */,
+				F00000101A68108700A75B9A /* OpenSans-Regular.ttf in Resources */,
+				F00000111A68108700A75B9A /* OpenSans-SemiBold.ttf in Resources */,
+				F00000121A68108700A75B9A /* OpenSans-SemiBoldItalic.ttf in Resources */,
+				F00000131A68108700A75B9A /* OpenSans_Condensed-Bold.ttf in Resources */,
+				F00000141A68108700A75B9A /* OpenSans_Condensed-Light.ttf in Resources */,
+				F00000151A68108700A75B9A /* OpenSans_SemiCondensed-BoldItalic.ttf in Resources */,
+				F00000161A68108700A75B9A /* OpenSans_SemiCondensed-Light.ttf in Resources */,
+				F00000171A68108700A75B9A /* OpenSans_SemiCondensed-LightItalic.ttf in Resources */,
+				ABB3237900C5505F3CA67CC3 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -198,25 +260,24 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"\\\"$WITH_ENVIRONMENT\\\" \\\"$REACT_NATIVE_XCODE\\\"\"\n";
 		};
-		658A88AFBFD620F8BC6F91BA /* Sync SPM Autolinking */ = {
+		052AE10B58BDBEA18950A994 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-NMeet/Pods-NMeet-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
-			name = "Sync SPM Autolinking";
+			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-			);
-			outputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-NMeet/Pods-NMeet-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/bash;
-			shellScript = "SCRIPT=\"$SRCROOT/ReactNativeSPM/Scripts/sync-autolinking.sh\"\nif [ ! -f \"$SCRIPT\" ]; then\n  echo \"error: $SCRIPT is missing. Run 'npx react-native spm update' to generate it.\"\n  exit 1\nfi\nexec /bin/bash \"$SCRIPT\"";
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-NMeet/Pods-NMeet-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
 		};
-		B174F870C259554596A4373B /* Embed React Native Flavored Frameworks */ = {
+		A2B6F9603AE19730D4AED4FB /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -224,23 +285,36 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"$(SRCROOT)/build/xcframeworks/.artifact-stamp",
-				"$(SRCROOT)/ReactNativeSPM/Scripts/embed-flavored-frameworks.sh",
-				"$(RN_SPM_REACT_FRAMEWORK)",
-				"$(RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK)",
-				"$(RN_SPM_HERMES_FRAMEWORK)",
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
 			);
-			name = "Embed React Native Flavored Frameworks";
+			name = "[CP] Check Pods Manifest.lock";
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/React.framework",
-				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/ReactNativeDependencies.framework",
-				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/hermesvm.framework",
+				"$(DERIVED_FILE_DIR)/Pods-NMeet-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/bash;
-			shellScript = "SCRIPT=\"$SRCROOT/ReactNativeSPM/Scripts/embed-flavored-frameworks.sh\"\nif [ ! -f \"$SCRIPT\" ]; then\n  echo \"error: $SCRIPT is missing. Run 'npx react-native spm update' to generate it.\"\n  exit 1\nfi\nexec /bin/bash \"$SCRIPT\"";
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A663483AD7D623BB2AB01925 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-NMeet/Pods-NMeet-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-NMeet/Pods-NMeet-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-NMeet/Pods-NMeet-resources.sh\"\n";
+			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -259,11 +333,14 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */;
+			baseConfigurationReference = CED7A5913E76037825356A16 /* Pods-NMeet.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MAB8U4XCVH;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = NMeet/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -279,6 +356,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = NMeet;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -289,11 +367,14 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */;
+			baseConfigurationReference = 8BE0CA1477C84D59B562AE38 /* Pods-NMeet.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MAB8U4XCVH;
 				INFOPLIST_FILE = NMeet/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -308,6 +389,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = NMeet;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -376,6 +458,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -383,8 +469,13 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -441,6 +532,10 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -448,8 +543,12 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -476,21 +575,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-/* Begin XCLocalSwiftPackageReference section */
-		27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */ = {isa = XCLocalSwiftPackageReference; relativePath = build/xcframeworks;};
-		C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "build/generated/autolinking" */ = {isa = XCLocalSwiftPackageReference; relativePath = build/generated/autolinking;};
-		A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */ = {isa = XCLocalSwiftPackageReference; relativePath = build/generated/ios;};
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		512EBECF5434FD7A6AF7C967 /* ReactHeaders */ = {isa = XCSwiftPackageProductDependency; package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */; productName = ReactHeaders;};
-		920F69A9DF98D37C8308D020 /* ReactNativeHeaders */ = {isa = XCSwiftPackageProductDependency; package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */; productName = ReactNativeHeaders;};
-		8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */ = {isa = XCSwiftPackageProductDependency; package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */; productName = ReactNativeDependenciesHeaders;};
-		3AFDEFB917B01458307FDE0A /* Autolinked */ = {isa = XCSwiftPackageProductDependency; package = C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "build/generated/autolinking" */; productName = Autolinked;};
-		947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */ = {isa = XCSwiftPackageProductDependency; package = A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */; productName = ReactCodegen;};
-		F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */ = {isa = XCSwiftPackageProductDependency; package = A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */; productName = ReactAppDependencyProvider;};
-/* End XCSwiftPackageProductDependency section */
-
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }
