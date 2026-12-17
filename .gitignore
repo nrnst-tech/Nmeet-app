@@ -73,3 +73,13 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# Android signing / Google services (only if you don't want these in the repo)
+android/app/google-services.json
+ios/GoogleService-Info.plist
