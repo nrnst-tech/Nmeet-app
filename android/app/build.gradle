@@ -76,7 +76,9 @@ android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
-
+     packagingOptions {
+        pickFirsts += ["**/libc++_shared.so"]
+    }
     namespace "com.nmeet"
     defaultConfig {
         applicationId "com.nmeet"
@@ -92,18 +94,23 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+           storeFile file('NMeet-release-key.keystore')
+           storePassword 'Avi@8100'
+           keyAlias 'my-key-alias'
+           keyPassword 'Avi@8100'
+        }
+       
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
-        release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
-            minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
-        }
+       release {
+    signingConfig signingConfigs.release
+    // minifyEnabled true
+    // proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+}
     }
 }
 

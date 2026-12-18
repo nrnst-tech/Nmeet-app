@@ -11,8 +11,9 @@ import ChatScreen from '../screens/ChatScreen';
 import HomeScreen, { Contact } from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
+import ProfileScreen from '../screens/ProfileScreen';
 
-export type RouteName = 'Login' | 'Register' | 'Home' | 'Chat';
+export type RouteName = 'Login' | 'Register' | 'Home' | 'Chat' | 'Profile';
 
 interface NavigationContextValue {
   currentRoute: RouteName;
@@ -131,12 +132,17 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
             }
           />
         );
+      case 'Profile':
+        return (
+          <ProfileScreen
+            onBack={() => (canGoBack ? goBack() : replace('Home'))}
+          />
+        );
       case 'Login':
       default:
         return (
           <LoginScreen
-            onLoginSuccess={({ email }) => {
-              setUserEmail(email);
+            onLoginSuccess={() => {
               resetTo('Home');
             }}
             onNavigateToSignUp={() => navigate('Register')}

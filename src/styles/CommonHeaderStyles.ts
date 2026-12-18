@@ -88,5 +88,11 @@ export const styles = () =>
       alignItems: 'center',
       gap: ws(8),
     },
+    hitSlop: {
+      top: hs(8),
+      bottom: hs(8),
+      left: ws(8),
+      right: ws(8),
+    }
   });
 export default styles;

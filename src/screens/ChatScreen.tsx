@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Alert,
   Image,
+  Keyboard,
   Modal,
   Platform,
   StatusBar,
@@ -107,10 +108,23 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
     };
   }, []);
 
+  const EMOJI_REGEX = /\p{Extended_Pictographic}/u;
+  const countEmojis = (text: string) => (text.match(EMOJI_REGEX) || []).length;
+
+  const prevEmojiCountRef = useRef(0);
+
+  const handleTextChange = useCallback((text: string) => {
+    const count = countEmojis(text);
+    if (count > prevEmojiCountRef.current) {
+      Keyboard.dismiss(); // an emoji was just added
+    }
+    prevEmojiCountRef.current = count;
+  }, []);
+
   const onSend = useCallback((newMessages: ChatMessage[] = []) => {
-    setMessages(previousMessages =>
-      Chat.append(previousMessages, newMessages),
-    );
+    setMessages(prev => Chat.append(prev, newMessages));
+    prevEmojiCountRef.current = 0;
+    Keyboard.dismiss();
   }, []);
 
   const handlePickMedia = useCallback(async (mediaType: 'photo' | 'video') => {
@@ -364,6 +378,20 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         {...props}
         textInputProps={{
           ...props.textInputProps,
+          onChangeText: (text: string) => {
+            const prevText = props.text ?? '';
+
+            // Text grew and the newly added part contains an emoji
+            if (text.length > prevText.length) {
+              const added = text.slice(prevText.length);
+              if (EMOJI_REGEX.test(added) || EMOJI_REGEX.test(text.slice(-4))) {
+                // setTimeout lets the keyboard finish committing the emoji first
+                setTimeout(() => Keyboard.dismiss(), 0);
+              }
+            }
+
+            props.textInputProps?.onChangeText?.(text); // keep the library's handler
+          },
           style: styles.composerTextInput,
           placeholder: 'Type a message...',
           placeholderTextColor: COLORS.textMuted,

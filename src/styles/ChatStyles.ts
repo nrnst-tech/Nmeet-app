@@ -39,6 +39,7 @@ export const createChatStyles = () =>
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: ws(8),
+      marginBottom: hs(5),
       alignSelf: 'center',
     },
     composerTextInput: {
@@ -54,17 +55,20 @@ export const createChatStyles = () =>
       paddingBottom: Platform.OS === 'ios' ? hs(10) : hs(8),
       marginRight: ws(8),
       lineHeight: hs(20),
+      marginTop: hs(3),
+      marginBottom: hs(3)
     },
     sendContainer: {
       justifyContent: 'center',
       alignItems: 'center',
       alignSelf: 'center',
+      marginBottom: hs(2)
     },
     sendButton: {
-      width: ws(38),
-      height: ws(38),
+      width: ws(36),
+      height: ws(36),
       backgroundColor: COLORS.primary,
-      borderRadius: ms(19),
+      borderRadius: ms(18),
       justifyContent: 'center',
       alignItems: 'center',
     },

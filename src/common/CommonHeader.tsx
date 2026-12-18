@@ -13,6 +13,7 @@ export interface CommonHeaderProps {
   showBack?: boolean;
   onBackPress?: () => void;
   rightContent?: React.ReactNode;
+
 }
 
 const CommonHeader: React.FC<CommonHeaderProps> = ({

@@ -404,7 +404,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
             </View>
 
             <Text style={styles.copyrightNote}>
-              @2026 . CodecIT Solutions Pvt. Ltd. All rights reserved.
+              @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
             </Text>
           </View>
         </ScrollView>
