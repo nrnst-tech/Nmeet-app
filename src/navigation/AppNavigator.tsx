@@ -142,7 +142,8 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
       default:
         return (
           <LoginScreen
-            onLoginSuccess={() => {
+            onLoginSuccess={({ email }: { email: string }) => {
+              setUserEmail(email);
               resetTo('Home');
             }}
             onNavigateToSignUp={() => navigate('Register')}

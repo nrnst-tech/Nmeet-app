@@ -4,6 +4,7 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  SafeAreaView,
   ScrollView,
   StatusBar,
   Text,
@@ -15,6 +16,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import CommonHeader from '../common/CommonHeader';
 import createRegisterStyles from '../styles/RegisterStyles';
 import { COLORS } from '../utills/color/color';
+import CommonBackground from '../customComponents/ScreenWrapper';
+import LinearGradient from 'react-native-linear-gradient';
 
 export interface RegisterScreenProps {
   onRegisterSuccess?: (payload: {
@@ -137,20 +140,10 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
   const styles = createRegisterStyles();
 
   return (
-    <View
-      style={{
-        flex: 1,
-        paddingTop: statusBarHeight,
-        // Change this to match your CommonHeader background
-        backgroundColor: COLORS.white,
-      }}>
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="light-content" />
 
-      <CommonHeader
-        title="Create Account"
-        showBack
-        onBackPress={onNavigateToLogin}
-      />
-
+      <CommonBackground />
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -158,7 +151,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
-          <View>
+          <View style={styles.mainView}>
             {/* Brand Header */}
             <View style={styles.brandSection}>
               <View style={styles.logoWrapper}>
@@ -170,246 +163,254 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                 </View>
                 <View style={styles.onlineBadge} />
               </View>
-              <Text style={styles.title}>Create Account</Text>
-              <Text style={styles.subtitle}>
+              <Text style={styles.appName}>Create Account</Text>
+              <Text style={styles.tagline}>
                 Join NMeet for fast, private messaging & instant meetings
               </Text>
             </View>
 
             {/* Registration Card */}
-            <View style={styles.card}>
-              {/* Full Name */}
-              <View style={styles.fieldGroup}>
-                <Text style={styles.label}>Full Name</Text>
-                <View
-                  style={[
-                    styles.inputRow,
-                    focusedField === 'fullName' && styles.inputRowFocused,
-                    !!fullNameError && styles.inputRowError,
-                  ]}>
-                  <TextInput
-                    style={styles.textInput}
-                    placeholder="Enter your full name"
-                    placeholderTextColor={COLORS.textMuted}
-                    autoCapitalize="words"
-                    value={fullName}
-                    onChangeText={text => {
-                      setFullName(text);
-                      if (fullNameError) {
-                        setFullNameError('');
-                      }
-                    }}
-                    onFocus={() => setFocusedField('fullName')}
-                    onBlur={() => setFocusedField(null)}
-                    editable={!loading}
-                    returnKeyType="next"
-                  />
-                </View>
-                {!!fullNameError && (
-                  <Text style={styles.errorText}>{fullNameError}</Text>
-                )}
-              </View>
+            <View style={styles.cardWrapper}>
+              {/* Glass highlight */}
+              <View style={styles.cardGlassHighlight} />
 
-              {/* Phone Number */}
-              <View style={styles.fieldGroup}>
-                <Text style={styles.label}>Phone Number</Text>
-                <View
-                  style={[
-                    styles.inputRow,
-                    focusedField === 'phone' && styles.inputRowFocused,
-                    !!phoneError && styles.inputRowError,
-                  ]}>
+              <View style={styles.card}>
+                {/* Full Name */}
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.label}>Full Name</Text>
+                  <View
+                    style={[
+                      styles.inputRow,
+                      focusedField === 'fullName' && styles.inputRowFocused,
+                      !!fullNameError && styles.inputRowError,
+                    ]}>
+                    <TextInput
+                      style={styles.textInput}
+                      placeholder="Enter your full name"
+                      placeholderTextColor={COLORS.white}
+                      autoCapitalize="words"
+                      value={fullName}
+                      onChangeText={text => {
+                        setFullName(text);
+                        if (fullNameError) {
+                          setFullNameError('');
+                        }
+                      }}
+                      onFocus={() => setFocusedField('fullName')}
+                      onBlur={() => setFocusedField(null)}
+                      editable={!loading}
+                      returnKeyType="next"
+                    />
+                  </View>
+                  {!!fullNameError && (
+                    <Text style={styles.errorText}>{fullNameError}</Text>
+                  )}
+                </View>
+
+                {/* Phone Number */}
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.label}>Phone Number</Text>
+                  <View
+                    style={[
+                      styles.inputRow,
+                      focusedField === 'phone' && styles.inputRowFocused,
+                      !!phoneError && styles.inputRowError,
+                    ]}>
+                    <TouchableOpacity
+                      style={styles.countryCodeButton}
+                      onPress={handleCycleCountryCode}
+                      disabled={loading}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+                      <Text style={styles.countryCodeText}>{countryCode}</Text>
+                    </TouchableOpacity>
+                    <TextInput
+                      style={styles.textInput}
+                      placeholder="Enter your phone number"
+                      placeholderTextColor={COLORS.white}
+                      keyboardType="phone-pad"
+                      value={phone}
+                      onChangeText={text => {
+                        setPhone(text.replace(/[^0-9]/g, ''));
+                        if (phoneError) {
+                          setPhoneError('');
+                        }
+                      }}
+                      onFocus={() => setFocusedField('phone')}
+                      onBlur={() => setFocusedField(null)}
+                      editable={!loading}
+                      maxLength={15}
+                      returnKeyType="next"
+                    />
+                  </View>
+                  {!!phoneError && (
+                    <Text style={styles.errorText}>{phoneError}</Text>
+                  )}
+                </View>
+
+                {/* Email Address */}
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.label}>Email Address</Text>
+                  <View
+                    style={[
+                      styles.inputRow,
+                      focusedField === 'email' && styles.inputRowFocused,
+                      !!emailError && styles.inputRowError,
+                    ]}>
+                    <TextInput
+                      style={styles.textInput}
+                      placeholder="you@example.com"
+                      placeholderTextColor={COLORS.white}
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                      value={email}
+                      onChangeText={text => {
+                        setEmail(text);
+                        if (emailError) {
+                          setEmailError('');
+                        }
+                      }}
+                      onFocus={() => setFocusedField('email')}
+                      onBlur={() => setFocusedField(null)}
+                      editable={!loading}
+                      returnKeyType="next"
+                    />
+                  </View>
+                  {!!emailError && (
+                    <Text style={styles.errorText}>{emailError}</Text>
+                  )}
+                </View>
+
+                {/* Password */}
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.label}>Password</Text>
+                  <View
+                    style={[
+                      styles.inputRow,
+                      focusedField === 'password' && styles.inputRowFocused,
+                      !!passwordError && styles.inputRowError,
+                    ]}>
+                    <TextInput
+                      style={styles.textInput}
+                      placeholder="Create a password"
+                      placeholderTextColor={COLORS.white}
+                      secureTextEntry={!showPassword}
+                      autoCapitalize="none"
+                      value={password}
+                      onChangeText={text => {
+                        setPassword(text);
+                        if (passwordError) {
+                          setPasswordError('');
+                        }
+                      }}
+                      onFocus={() => setFocusedField('password')}
+                      onBlur={() => setFocusedField(null)}
+                      editable={!loading}
+                      returnKeyType="next"
+                    />
+                    <TouchableOpacity
+                      style={styles.togglePasswordBtn}
+                      onPress={() => setShowPassword(prev => !prev)}
+                      disabled={loading}>
+                      <Text style={styles.togglePasswordText}>
+                        {showPassword ? 'Hide' : 'Show'}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                  {!!passwordError && (
+                    <Text style={styles.errorText}>{passwordError}</Text>
+                  )}
+                </View>
+
+                {/* Confirm Password */}
+                <View style={styles.fieldGroup}>
+                  <Text style={styles.label}>Confirm Password</Text>
+                  <View
+                    style={[
+                      styles.inputRow,
+                      focusedField === 'confirmPassword' &&
+                      styles.inputRowFocused,
+                      !!confirmPasswordError && styles.inputRowError,
+                    ]}>
+                    <TextInput
+                      style={styles.textInput}
+                      placeholder="Re-enter your password"
+                      placeholderTextColor={COLORS.white}
+                      secureTextEntry={!showConfirmPassword}
+                      autoCapitalize="none"
+                      value={confirmPassword}
+                      onChangeText={text => {
+                        setConfirmPassword(text);
+                        if (confirmPasswordError) {
+                          setConfirmPasswordError('');
+                        }
+                      }}
+                      onFocus={() => setFocusedField('confirmPassword')}
+                      onBlur={() => setFocusedField(null)}
+                      editable={!loading}
+                      returnKeyType="done"
+                      onSubmitEditing={validateAndSubmit}
+                    />
+                    <TouchableOpacity
+                      style={styles.togglePasswordBtn}
+                      onPress={() => setShowConfirmPassword(prev => !prev)}
+                      disabled={loading}>
+                      <Text style={styles.togglePasswordText}>
+                        {showConfirmPassword ? 'Hide' : 'Show'}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                  {!!confirmPasswordError && (
+                    <Text style={styles.errorText}>{confirmPasswordError}</Text>
+                  )}
+                </View>
+
+                {/* Primary CTA */}
+                <LinearGradient
+                  colors={['#E5D8CE', '#A99A91', '#D5D8D9']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.primaryButtonGradient}>
                   <TouchableOpacity
-                    style={styles.countryCodeButton}
-                    onPress={handleCycleCountryCode}
+                    style={[
+                      styles.primaryButton,
+                      loading && styles.primaryButtonDisabled,
+                    ]}
+                    onPress={validateAndSubmit}
                     disabled={loading}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                    <Text style={styles.countryCodeText}>{countryCode}</Text>
+                    activeOpacity={0.85}>
+                    {loading ? (
+                      <ActivityIndicator color={COLORS.white} />
+                    ) : (
+                      <Text style={styles.primaryButtonText}>Create Account</Text>
+                    )}
                   </TouchableOpacity>
-                  <TextInput
-                    style={styles.textInput}
-                    placeholder="Enter your phone number"
-                    placeholderTextColor={COLORS.textMuted}
-                    keyboardType="phone-pad"
-                    value={phone}
-                    onChangeText={text => {
-                      setPhone(text.replace(/[^0-9]/g, ''));
-                      if (phoneError) {
-                        setPhoneError('');
-                      }
-                    }}
-                    onFocus={() => setFocusedField('phone')}
-                    onBlur={() => setFocusedField(null)}
-                    editable={!loading}
-                    maxLength={15}
-                    returnKeyType="next"
-                  />
-                </View>
-                {!!phoneError && (
-                  <Text style={styles.errorText}>{phoneError}</Text>
-                )}
-              </View>
+                </LinearGradient>
 
-              {/* Email Address */}
-              <View style={styles.fieldGroup}>
-                <Text style={styles.label}>Email Address</Text>
-                <View
-                  style={[
-                    styles.inputRow,
-                    focusedField === 'email' && styles.inputRowFocused,
-                    !!emailError && styles.inputRowError,
-                  ]}>
-                  <TextInput
-                    style={styles.textInput}
-                    placeholder="you@example.com"
-                    placeholderTextColor={COLORS.textMuted}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    value={email}
-                    onChangeText={text => {
-                      setEmail(text);
-                      if (emailError) {
-                        setEmailError('');
-                      }
-                    }}
-                    onFocus={() => setFocusedField('email')}
-                    onBlur={() => setFocusedField(null)}
-                    editable={!loading}
-                    returnKeyType="next"
-                  />
-                </View>
-                {!!emailError && (
-                  <Text style={styles.errorText}>{emailError}</Text>
-                )}
-              </View>
-
-              {/* Password */}
-              <View style={styles.fieldGroup}>
-                <Text style={styles.label}>Password</Text>
-                <View
-                  style={[
-                    styles.inputRow,
-                    focusedField === 'password' && styles.inputRowFocused,
-                    !!passwordError && styles.inputRowError,
-                  ]}>
-                  <TextInput
-                    style={styles.textInput}
-                    placeholder="Create a password"
-                    placeholderTextColor={COLORS.textMuted}
-                    secureTextEntry={!showPassword}
-                    autoCapitalize="none"
-                    value={password}
-                    onChangeText={text => {
-                      setPassword(text);
-                      if (passwordError) {
-                        setPasswordError('');
-                      }
-                    }}
-                    onFocus={() => setFocusedField('password')}
-                    onBlur={() => setFocusedField(null)}
-                    editable={!loading}
-                    returnKeyType="next"
-                  />
+                <View style={styles.registerRow}>
+                  <Text style={styles.registerPromptText}>
+                    Already have an account?
+                  </Text>
                   <TouchableOpacity
-                    style={styles.togglePasswordBtn}
-                    onPress={() => setShowPassword(prev => !prev)}
+                    onPress={onNavigateToLogin}
                     disabled={loading}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                    <Text style={styles.togglePasswordText}>
-                      {showPassword ? 'Hide' : 'Show'}
-                    </Text>
+                    activeOpacity={0.7}>
+                    <Text style={styles.registerLinkText}>Sign In</Text>
                   </TouchableOpacity>
                 </View>
-                {!!passwordError && (
-                  <Text style={styles.errorText}>{passwordError}</Text>
-                )}
               </View>
-
-              {/* Confirm Password */}
-              <View style={styles.fieldGroup}>
-                <Text style={styles.label}>Confirm Password</Text>
-                <View
-                  style={[
-                    styles.inputRow,
-                    focusedField === 'confirmPassword' &&
-                    styles.inputRowFocused,
-                    !!confirmPasswordError && styles.inputRowError,
-                  ]}>
-                  <TextInput
-                    style={styles.textInput}
-                    placeholder="Re-enter your password"
-                    placeholderTextColor={COLORS.textMuted}
-                    secureTextEntry={!showConfirmPassword}
-                    autoCapitalize="none"
-                    value={confirmPassword}
-                    onChangeText={text => {
-                      setConfirmPassword(text);
-                      if (confirmPasswordError) {
-                        setConfirmPasswordError('');
-                      }
-                    }}
-                    onFocus={() => setFocusedField('confirmPassword')}
-                    onBlur={() => setFocusedField(null)}
-                    editable={!loading}
-                    returnKeyType="done"
-                    onSubmitEditing={validateAndSubmit}
-                  />
-                  <TouchableOpacity
-                    style={styles.togglePasswordBtn}
-                    onPress={() => setShowConfirmPassword(prev => !prev)}
-                    disabled={loading}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                    <Text style={styles.togglePasswordText}>
-                      {showConfirmPassword ? 'Hide' : 'Show'}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-                {!!confirmPasswordError && (
-                  <Text style={styles.errorText}>{confirmPasswordError}</Text>
-                )}
-              </View>
-
-              {/* Primary CTA */}
-              <TouchableOpacity
-                style={[
-                  styles.primaryButton,
-                  loading && styles.primaryButtonDisabled,
-                ]}
-                onPress={validateAndSubmit}
-                disabled={loading}
-                activeOpacity={0.85}>
-                {loading ? (
-                  <ActivityIndicator color={COLORS.white} />
-                ) : (
-                  <Text style={styles.primaryButtonText}>Create Account</Text>
-                )}
-              </TouchableOpacity>
             </View>
           </View>
 
           {/* Footer */}
           <View style={styles.footer}>
-            <View style={styles.loginRow}>
-              <Text style={styles.loginPromptText}>
-                Already have an account?
-              </Text>
-              <TouchableOpacity
-                onPress={onNavigateToLogin}
-                disabled={loading}
-                activeOpacity={0.7}
-                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
-                <Text style={styles.loginLinkText}>Sign In</Text>
-              </TouchableOpacity>
-            </View>
-
-            <Text style={styles.copyrightNote}>
+            <Text style={styles.encryptionNote}>
               @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
             </Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </SafeAreaView>
   );
 };
 

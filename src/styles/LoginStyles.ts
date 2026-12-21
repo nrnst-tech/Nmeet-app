@@ -4,7 +4,7 @@ import { hs, ms, ws } from '../utills/measurements.design';
 import { COLORS } from '../utills/color/color';
 import { FONTS } from './fonts';
 
-const { width, height } = Dimensions.get('window');
+const { height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
 
@@ -13,14 +13,12 @@ const styles = StyleSheet.create({
   },
 
   container: {
-    flex: 1,
-    backgroundColor: '#000000',
+    flex: ws(1),
+    backgroundColor: COLORS.background,
   },
 
   background: {
     ...StyleSheet.absoluteFill,
-    width: width,
-    height: height,
   },
 
   backgroundEffects: {
@@ -30,19 +28,19 @@ const styles = StyleSheet.create({
 
   blueGlow: {
     position: 'absolute',
-    width: width * 0.9,
-    height: height * 0.42,
-    top: -height * 0.05,
-    left: -width * 0.25,
+    width: '90%',
+    height: '42%',
+    top: '-5%',
+    left: '-25%',
     borderRadius: 250,
   },
 
   warmGlow: {
     position: 'absolute',
-    width: width * 0.85,
-    height: height * 0.45,
-    top: height * 0.05,
-    right: -width * 0.35,
+    width: '85%',
+    height: '45%',
+    top: '5%',
+    right: '-35%',
     borderRadius: 250,
   },
 
@@ -51,81 +49,81 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     paddingTop: height * 0.035,
-    paddingBottom: 35,
+    paddingBottom: hs(35),
   },
 
   logoOuter: {
-    width: 58,
-    height: 58,
-    borderRadius: 20,
+    width: ws(58),
+    height: hs(58),
+    borderRadius: ms(20),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.14)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.35)',
+    backgroundColor: COLORS.logoOuter,
+    borderWidth: ws(1),
+    borderColor: COLORS.logoOuterBorder,
   },
 
   brand: {
-    fontSize: 23,
+    fontSize: ms(23),
     fontWeight: '700',
-    color: '#FFFFFF',
-    letterSpacing: 0.5,
+    color: COLORS.white,
+    letterSpacing: ws(0.5),
   },
 
   // Login Section
 
   loginSection: {
     width: '100%',
-    marginTop: 5,
+    marginTop: hs(5),
   },
 
   heading: {
-    fontSize: 27,
+    fontSize: ms(25),
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: COLORS.white,
     textAlign: 'center',
-    letterSpacing: -0.5,
+    letterSpacing: ws(-0.5),
   },
 
   headingItalic: {
-    fontSize: 27,
+    fontSize: ms(25),
     fontWeight: '500',
     fontStyle: 'italic',
-    color: '#FFFFFF',
+    color: COLORS.white,
     textAlign: 'center',
-    letterSpacing: -0.5,
-    marginTop: 2,
+    letterSpacing: ws(-0.5),
+    marginTop: hs(2),
   },
 
   description: {
-    fontSize: 12,
-    color: 'rgba(255,255,255,0.75)',
+    fontSize: ms(12),
+    color: COLORS.secondaryText,
     textAlign: 'center',
-    marginTop: 13,
-    marginBottom: 30,
+    marginTop: hs(13),
+    marginBottom: hs(30),
   },
 
   // Input Fields
 
   inputContainer: {
-    height: 53,
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.28)',
-    backgroundColor: 'rgba(255,255,255,0.09)',
+    height: hs(50),
+    borderRadius: ws(28),
+    borderWidth: ws(1),
+    borderColor: COLORS.primaryButtonBorder,
+    backgroundColor: COLORS.ssoText,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 15,
-    marginBottom: 21,
+    paddingHorizontal: ws(15),
+    marginBottom: hs(21),
   },
 
   input: {
-    flex: 1,
+    flex: ws(1),
     height: '100%',
-    fontSize: 13,
-    color: '#FFFFFF',
-    marginLeft: 11,
-    paddingVertical: 0,
+    fontSize: ms(13),
+    color: COLORS.white,
+    marginLeft: ws(11),
+    paddingVertical: hs(0),
   },
 
   // Options
@@ -134,8 +132,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: -3,
-    marginBottom: 23,
+    marginTop: hs(-3),
+    marginBottom: hs(23),
   },
 
   remember: {
@@ -145,45 +143,45 @@ const styles = StyleSheet.create({
   },
 
   optionText: {
-    color: 'rgba(255,255,255,0.85)',
-    fontSize: 11,
+    color: COLORS.rememberText,
+    fontSize: ms(11),
   },
 
   forgot: {
-    color: '#FFFFFF',
-    fontSize: 11,
+    color: COLORS.white,
+    fontSize: ms(11),
     fontWeight: '500',
   },
 
   // Login Button
 
   loginButtonWrapper: {
-    borderRadius: 30,
+    borderRadius: ws(30),
     overflow: 'hidden',
-    elevation: 5,
-    shadowColor: '#FFFFFF',
+    elevation: ws(5),
+    shadowColor: COLORS.white,
     shadowOffset: {
-      width: 0,
-      height: 3,
+      width: ws(0),
+      height: hs(3),
     },
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
+    shadowOpacity: ws(0.25),
+    shadowRadius: ws(8),
   },
 
   loginButton: {
-    height: 53,
-    borderRadius: 30,
+    height: hs(50),
+    borderRadius: ws(30),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
+    gap: ws(10),
   },
 
   loginText: {
-    color: '#242424',
-    fontSize: 14,
+    color: COLORS.black,
+    fontSize: ms(14),
     fontWeight: '700',
-    letterSpacing: 0.3,
+    letterSpacing: ws(0.3),
   },
 
   // Divider
@@ -191,78 +189,78 @@ const styles = StyleSheet.create({
   divider: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 25,
-    gap: 12,
+    marginVertical: ws(25),
+    gap: ws(12),
   },
 
   line: {
-    flex: 1,
-    height: 1,
-    backgroundColor: 'rgba(255,255,255,0.25)',
+    flex: ws(1),
+    height: ws(1),
+    backgroundColor: COLORS.primaryButtonBorder,
   },
 
   orText: {
-    fontSize: 10,
-    color: 'rgba(255,255,255,0.85)',
+    fontSize: ms(10),
+    color: COLORS.rememberText,
     fontWeight: '500',
-    letterSpacing: 0.5,
+    letterSpacing: ws(0.5),
   },
 
   // SSO
 
   ssoButton: {
-    height: 52,
-    borderRadius: 30,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.25)',
-    backgroundColor: 'rgba(255,255,255,0.09)',
+    height: hs(50),
+    borderRadius: ws(25),
+    borderWidth: ws(1),
+    borderColor: COLORS.primaryButtonBorder,
+    backgroundColor: COLORS.ssoText,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
+    gap: ws(12),
   },
 
   ssoText: {
-    fontSize: 13,
+    fontSize: ms(13),
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: COLORS.white,
   },
 
   // Footer
 
   footer: {
     alignItems: 'center',
-    paddingTop: 35,
+    paddingTop: hs(35),
   },
 
   footerSecurity: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 3,
+    gap: ws(3),
   },
 
   footerText: {
-    fontSize: 10,
-    color: 'rgba(255,255,255,0.75)',
+    fontSize: ms(10),
+    color: COLORS.secondaryText,
   },
 
   accountRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 25,
-    gap: 5,
+    marginTop: hs(25),
+    gap: ws(5),
   },
 
   accountText: {
-    fontSize: 11,
-    color: 'rgba(255,255,255,0.8)',
+    fontSize: ms(11),
+    color: COLORS.accountText,
   },
 
   createAccount: {
-    fontSize: 11,
-    color: '#E7A18C',
+    fontSize: ms(11),
+    color: COLORS.orange,
     fontWeight: '700',
   },
   safeContainer: {
@@ -288,47 +286,41 @@ const styles = StyleSheet.create({
     marginBottom: hs(28),
   },
   logoWrapper: {
-    width: ws(72),
-    height: ws(72),
-    borderRadius: ms(22),
-    backgroundColor: COLORS.white,
+    width: ws(64),
+    height: ws(64),
+    borderRadius: ms(20),
+    backgroundColor: COLORS.primaryButton,
+    borderWidth: 1,
+    borderColor: COLORS.primaryButtonBorder,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: hs(16),
-    ...Platform.select({
-      ios: {
-        shadowColor: COLORS.primary,
-        shadowOffset: { width: 0, height: hs(8) },
-        shadowOpacity: 0.28,
-        shadowRadius: ms(14),
-      },
-      android: {
-        elevation: 8,
-      },
-    }),
+    marginBottom: hs(14),
   },
+
   chatBubbleOuter: {
-    width: ws(36),
-    height: hs(28),
-    borderRadius: ms(10),
-    backgroundColor: COLORS.accent,
+    width: ws(32),
+    height: hs(24),
+    borderRadius: ms(9),
+    backgroundColor: COLORS.white,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
     gap: ws(4),
   },
+
   chatBubbleDot: {
-    width: ws(5),
-    height: ws(5),
-    borderRadius: ms(2.5),
-    backgroundColor: COLORS.white,
+    width: ws(4.5),
+    height: ws(4.5),
+    borderRadius: ms(2.25),
+    backgroundColor: COLORS.accent,
   },
+
   chatBubbleTail: {
     position: 'absolute',
-    bottom: hs(16),
-    left: ws(20),
-    width: ws(10),
-    height: ws(10),
+    bottom: hs(14),
+    left: ws(18),
+    width: ws(9),
+    height: ws(9),
     backgroundColor: COLORS.white,
     transform: [{ rotate: '45deg' }],
     borderRadius: ms(2),
@@ -337,13 +329,14 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: hs(-2),
     right: ws(-2),
-    width: ws(16),
-    height: ws(16),
-    borderRadius: ms(8),
+    width: ws(15),
+    height: ws(15),
+    borderRadius: ms(7.5),
     backgroundColor: COLORS.accent,
     borderWidth: 2.5,
-    borderColor: COLORS.background,
+    borderColor: COLORS.onlineBadgeBg,
   },
+
   appName: {
     fontSize: ms(28),
     fontFamily: FONTS.extraBold,
@@ -358,11 +351,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: COLORS.cardBg,
     borderRadius: ms(24),
     padding: ms(22),
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderWidth: ws(1),
+    borderColor: COLORS.cardBorder,
   },
   fieldGroup: {
     marginBottom: hs(16),
@@ -376,20 +369,20 @@ const styles = StyleSheet.create({
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.20)',
-    borderRadius: ms(12),
-    backgroundColor: 'rgba(255, 255, 255, 0.07)',
+    borderWidth: ws(1),
+    borderColor: COLORS.greyBorder,
+    borderRadius: ws(12),
+    backgroundColor: COLORS.inputRowBg,
     height: hs(50),
     paddingHorizontal: ws(14),
   },
   inputRowFocused: {
     borderColor: COLORS.white,
-    backgroundColor: 'rgba(255, 255, 255, 0.13)',
+    backgroundColor: COLORS.inputRowFocused,
   },
   inputRowError: {
-    borderColor: COLORS.error,
-    backgroundColor: 'rgba(255, 70, 70, 0.10)',
+    borderColor: COLORS.errorLight,
+    backgroundColor: COLORS.inputRow,
   },
   textInput: {
     flex: 1,
@@ -405,9 +398,9 @@ const styles = StyleSheet.create({
     padding: ms(2),
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#FFFFFF',
+    shadowColor: COLORS.white,
     shadowOffset: {
-      width: 0,
+      width: ws(0),
       height: hs(4),
     },
     shadowOpacity: 0.4,
@@ -427,8 +420,8 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: ms(12),
-    fontFamily: FONTS.regular,
-    color: COLORS.error,
+    fontFamily: FONTS.semiBold,
+    color: COLORS.errorLight,
     marginTop: hs(6),
     marginLeft: ws(2),
   },
@@ -443,28 +436,28 @@ const styles = StyleSheet.create({
     color: COLORS.accent,
   },
   primaryButton: {
-    flex: 1,
+    flex: ws(1),
     width: '100%',
     borderRadius: ms(30),
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: COLORS.primaryButton,
   },
   primaryButtonDisabled: {
-    opacity: 0.6,
+    opacity: ws(0.6),
   },
 
   primaryButtonText: {
     color: COLORS.white,
     fontSize: ms(15),
     fontWeight: '600',
-    letterSpacing: 0.3,
-    textShadowColor: 'rgba(255,255,255,0.4)',
+    letterSpacing: ws(0.3),
+    textShadowColor: COLORS.shadowColor,
     textShadowOffset: {
-      width: 0,
-      height: 1,
+      width: ws(0),
+      height: hs(1),
     },
-    textShadowRadius: 2,
+    textShadowRadius: ws(2),
   },
   registerRow: {
     flexDirection: 'row',
@@ -503,34 +496,73 @@ const styles = StyleSheet.create({
     right: ws(12)
   },
   cardWrapper: {
-    borderRadius: ms(24),
+    borderRadius: ws(20),
     overflow: 'hidden',
-    backgroundColor: 'rgba(255, 255, 255, 0.10)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.28)',
+    backgroundColor: COLORS.loginBackground,
 
     ...Platform.select({
       ios: {
-        shadowColor: '#000000',
+        shadowColor: COLORS.black,
         shadowOffset: { width: 0, height: hs(12) },
         shadowOpacity: 0.16,
-        shadowRadius: ms(20),
+        shadowRadius: ws(20),
       },
       android: {
-        elevation: 8,
+        elevation: ws(8),
       },
     }),
   },
 
   cardGlassHighlight: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
+    top: hs(0),
+    left: ws(0),
+    right: ws(0),
     height: hs(100),
-    backgroundColor: 'rgba(255, 255, 255, 0.07)',
-    borderTopLeftRadius: ms(24),
-    borderTopRightRadius: ms(24),
+    backgroundColor: COLORS.loginBackground,
+    borderTopLeftRadius: ws(24),
+    borderTopRightRadius: ws(24),
+  },
+  optionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: hs(20),
+  },
+
+  rememberRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  checkbox: {
+    width: ws(20),
+    height: ws(20),
+    borderRadius: ws(6),
+    borderWidth: ws(1),
+    borderColor: COLORS.greyBorder,
+    backgroundColor: COLORS.loginBackground,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: ws(8),
+  },
+
+  checkboxChecked: {
+    backgroundColor: COLORS.customOrange,
+    borderColor: COLORS.customOrange,
+  },
+
+  checkmark: {
+    color: COLORS.checkMark,
+    fontSize: ms(13),
+    fontFamily: FONTS.bold,
+    lineHeight: ws(15),
+  },
+
+  rememberText: {
+    fontSize: ms(13),
+    fontFamily: FONTS.regular,
+    color: COLORS.rememberText,
   },
 
 });

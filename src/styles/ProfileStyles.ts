@@ -1,263 +1,420 @@
-
 import { StyleSheet } from 'react-native';
 import { hs, ms, ws } from '../utills/measurements.design';
 import { COLORS } from '../utills/color/color';
-
-
+import { FONTS } from './fonts';
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.black,
+  },
 
-    // Main Header
-    header: {
-        height: ms(60),
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: ms(20),
-        backgroundColor: COLORS.white,
-        borderBottomWidth: 0,
-        elevation: 2,
-        shadowColor: '#000',
-        shadowOpacity: 0.04,
-        shadowRadius: 5,
-        shadowOffset: { width: 0, height: 2 },
-        zIndex: 1,
-    },
+  flex: {
+    flex: 1,
+  },
 
-    backButton: {
-        width: ms(42),
-        height: ms(42),
-        borderRadius: ms(13),
-        backgroundColor: '#F0F1FF',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
+  // Header (matching HomeScreen / LoginScreen)
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: ws(18),
+    paddingTop: hs(8),
+    paddingBottom: hs(12),
+  },
 
-    headerTitle: {
-        fontSize: ms(19),
-        fontWeight: '800',
-        color: COLORS.textPrimary,
-    },
+  backButton: {
+    width: ws(40),
+    height: ws(40),
+    borderRadius: ms(12),
+    backgroundColor: COLORS.glassBg,
+    borderWidth: 1,
+    borderColor: COLORS.glassBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 
-    // Scroll Content
-    scrollContent: {
-        paddingHorizontal: ms(18),
-        paddingTop: ms(18),
-        paddingBottom: ms(40),
-        backgroundColor: COLORS.background,
-    },
+  headerTitle: {
+    fontSize: ms(20),
+    fontFamily: FONTS.extraBold,
+    color: COLORS.white,
+    letterSpacing: ws(-0.3),
+  },
 
-    // Profile Section
-    profileSection: {
-        alignItems: 'center',
-        marginTop: ms(8),
-        marginBottom: ms(28),
-        backgroundColor: COLORS.cardBackground,
-        borderRadius: ms(22),
-        paddingVertical: ms(25),
-        elevation: 3,
-        shadowColor: COLORS.textSecondary,
-        shadowOpacity: 0.07,
-        shadowRadius: 12,
-        shadowOffset: { width: 0, height: 4 },
-    },
+  headerSpacer: {
+    width: ws(40),
+  },
 
-    avatarContainer: {
-        width: ms(112),
-        height: ms(112),
-        position: 'relative',
-        marginBottom: ms(15),
-    },
+  // Scroll Content
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: ws(16),
+    paddingTop: hs(8),
+    paddingBottom: hs(28),
+  },
 
-    initialAvatar: {
-        width: '100%',
-        height: '100%',
-        borderRadius: ms(60),
-        backgroundColor: COLORS.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderWidth: ms(4),
-        borderColor: '#E8E9FF',
-    },
+  // Glass Card Container
+  cardWrapper: {
+    marginBottom: hs(16),
+  },
 
-    initialText: {
-        color: COLORS.white,
-        fontSize: ms(36),
-        fontWeight: '800',
-    },
+  cardGlassHighlight: {
+    position: 'absolute',
+    top: 0,
+    left: ws(20),
+    right: ws(20),
+    height: 1,
+    backgroundColor: COLORS.glassHighlightLine,
+    zIndex: 2,
+  },
 
-    profileImage: {
-        width: '100%',
-        height: '100%',
-        borderRadius: ms(60),
-        borderWidth: ms(4),
-        borderColor: COLORS.borderColor,
-    },
+  card: {
+    backgroundColor: COLORS.glassBg,
+    borderRadius: ws(24),
+    paddingHorizontal: ws(18),
+    paddingVertical: hs(18),
+    overflow: 'hidden',
+  },
 
-    cameraButton: {
-        position: 'absolute',
-        right: ws(-3),
-        bottom: hs(0),
-        width: ms(37),
-        height: ms(37),
-        borderRadius: ms(22),
-        backgroundColor: COLORS.primary,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderWidth: ms(3),
-        borderColor: COLORS.white,
-        elevation: 4,
-    },
+  // Profile Hero Section
+  profileSection: {
+    alignItems: 'center',
+    paddingVertical: hs(22),
+  },
 
-    profileName: {
-        fontSize: ms(22),
-        fontWeight: '800',
-        color: COLORS.white,
-        marginTop: ms(3),
-    },
+  avatarContainer: {
+    width: ws(104),
+    height: ws(104),
+    position: 'relative',
+    marginBottom: hs(14),
+  },
 
-    profileEmail: {
-        fontSize: ms(13),
-        color: COLORS.white,
-        marginTop: ms(6),
-    },
+  initialAvatar: {
+    width: '100%',
+    height: '100%',
+    borderRadius: ms(52),
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: COLORS.glassBorder,
+  },
 
-    // Section Titles
-    sectionTitle: {
-        fontSize: ms(17),
-        fontWeight: '800',
-        color: COLORS.textPrimary,
-        marginBottom: ms(13),
-        marginTop: ms(8),
-    },
+  initialText: {
+    color: COLORS.onGradient,
+    fontSize: ms(34),
+    fontFamily: FONTS.extraBold,
+  },
 
-    // Account Details Card
-    inputCard: {
-        backgroundColor: COLORS.white,
-        borderRadius: ms(18),
-        padding: ms(17),
-        marginBottom: ms(23),
-        borderWidth: 1,
-        borderColor: COLORS.border,
-        elevation: 2,
-        shadowColor: '#64748B',
-        shadowOpacity: 0.04,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 3 },
-    },
+  profileImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: ms(52),
+    borderWidth: 2,
+    borderColor: COLORS.glassBorder,
+  },
 
-    inputLabel: {
-        fontSize: ms(12),
-        color: COLORS.textSecondary,
-        fontWeight: '600',
-        marginBottom: ms(7),
-    },
+  cameraButton: {
+    position: 'absolute',
+    right: ws(-2),
+    bottom: hs(0),
+    width: ws(34),
+    height: ws(34),
+    borderRadius: ms(17),
+    backgroundColor: COLORS.customOrange,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: COLORS.black,
+  },
 
-    inputRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(12),
-        minHeight: ms(42),
-        backgroundColor: '#F7F8FC',
-        borderRadius: ms(11),
-        paddingHorizontal: ms(12),
-        borderWidth: 1,
-        borderColor: '#F0F1F6',
-    },
+  profileName: {
+    fontSize: ms(21),
+    fontFamily: FONTS.extraBold,
+    color: COLORS.white,
+    letterSpacing: ws(-0.3),
+  },
 
-    input: {
-        flex: 1,
-        color: COLORS.textPrimary,
-        fontSize: ms(14),
-        paddingVertical: ms(9),
-        fontWeight: '500',
-    },
+  profileEmail: {
+    fontSize: ms(13),
+    fontFamily: FONTS.regular,
+    color: COLORS.textMutedLight,
+    marginTop: hs(4),
+  },
 
-    readOnlyText: {
-        flex: 1,
-        color: COLORS.textSecondary,
-        fontSize: ms(14),
-        fontWeight: '500',
-    },
+  statusBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ws(6),
+    marginTop: hs(12),
+    paddingHorizontal: ws(12),
+    paddingVertical: hs(5),
+    borderRadius: ms(20),
+    backgroundColor: COLORS.cardBg,
+    borderWidth: 1,
+    borderColor: COLORS.glassBorderSoft,
+  },
 
-    separator: {
-        height: hs(1),
-        backgroundColor: COLORS.background,
-        marginVertical: ms(16),
-    },
+  statusBadgeText: {
+    fontSize: ms(12),
+    fontFamily: FONTS.semiBold,
+    color: COLORS.rememberText,
+  },
 
-    // Status Card
-    statusCard: {
-        backgroundColor: COLORS.white,
-        borderRadius: ms(18),
-        padding: ms(14),
-        marginBottom: ms(25),
-        borderWidth: 1,
-        borderColor: COLORS.border,
-        elevation: 2,
-        shadowColor: '#64748B',
-        shadowOpacity: 0.04,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 3 },
-    },
+  // Section Titles
+  sectionTitle: {
+    fontSize: ms(13),
+    fontFamily: FONTS.semiBold,
+    color: COLORS.accountText,
+    marginBottom: hs(14),
+  },
 
-    statusOption: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: ms(14),
-        paddingVertical: ms(14),
-        borderRadius: ms(12),
-        marginVertical: ms(4),
-        backgroundColor: '#F8F9FC',
-        borderWidth: 1,
-        borderColor: 'transparent',
-    },
+  // Account Details Inputs
+  fieldGroup: {
+    marginBottom: hs(14),
+  },
 
-    selectedStatus: {
-        backgroundColor: '#EEEEFF',
-        borderColor: '#C9CBFF',
-    },
+  fieldGroupLast: {
+    marginBottom: 0,
+  },
 
-    statusLeft: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(12),
-    },
+  inputLabel: {
+    fontSize: ms(12),
+    fontFamily: FONTS.semiBold,
+    color: COLORS.rememberText,
+    marginBottom: hs(7),
+  },
 
-    statusDot: {
-        width: ms(11),
-        height: ms(11),
-        borderRadius: ms(6),
-    },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ws(10),
+    height: hs(48),
+    backgroundColor: COLORS.inputRowBg,
+    borderRadius: ms(14),
+    paddingHorizontal: ws(14),
+    borderWidth: 1,
+    borderColor: COLORS.glassBorder,
+  },
 
-    statusText: {
-        fontSize: ms(14),
-        color: COLORS.textPrimary,
-        fontWeight: '600',
-    },
+  inputRowFocused: {
+    borderColor: COLORS.customOrange,
+    backgroundColor: COLORS.inputRowFocused,
+  },
 
-    // Save Button
-    saveButton: {
-        height: ms(54),
-        borderRadius: ms(15),
-        backgroundColor: COLORS.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-        elevation: 5,
-        shadowColor: COLORS.primary,
-        shadowOpacity: 0.25,
-        shadowRadius: 9,
-        shadowOffset: { width: 0, height: 4 },
-        marginBottom: ms(15),
-    },
+  inputRowReadOnly: {
+    backgroundColor: COLORS.watermark,
+    borderColor: COLORS.glassBorderSoft,
+  },
 
-    saveButtonText: {
-        color: COLORS.white,
-        fontSize: ms(16),
-        fontWeight: '800',
-        letterSpacing: 0.3,
-    },
+  input: {
+    flex: 1,
+    color: COLORS.white,
+    fontSize: ms(14),
+    fontFamily: FONTS.regular,
+    paddingVertical: 0,
+  },
+
+  readOnlyText: {
+    flex: 1,
+    color: COLORS.textMutedLight,
+    fontSize: ms(14),
+    fontFamily: FONTS.regular,
+  },
+
+  // Status Options
+  statusList: {
+    gap: hs(8),
+  },
+
+  statusOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: ws(14),
+    paddingVertical: hs(12),
+    borderRadius: ms(14),
+    backgroundColor: COLORS.cardBg,
+    borderWidth: 1,
+    borderColor: COLORS.glassBorderSoft,
+  },
+
+  selectedStatus: {
+    backgroundColor: COLORS.statusSelectedBg,
+    borderColor: COLORS.customOrange,
+  },
+
+  statusLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ws(10),
+  },
+
+  statusDot: {
+    width: ws(10),
+    height: ws(10),
+    borderRadius: ms(5),
+  },
+
+  statusText: {
+    fontSize: ms(14),
+    fontFamily: FONTS.semiBold,
+    color: COLORS.white,
+  },
+
+  // Save Button (matching Login / Home gradient CTA)
+  saveButtonGradient: {
+    borderRadius: ms(14),
+    overflow: 'hidden',
+    marginTop: hs(4),
+    marginBottom: hs(16),
+    marginLeft: ws(5),
+    marginRight: ws(5)
+  },
+
+  saveButton: {
+    height: hs(50),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  saveButtonText: {
+    color: COLORS.onGradient,
+    fontSize: ms(15),
+    fontFamily: FONTS.bold,
+    letterSpacing: 0.3,
+  },
+
+  // Footer (matching Login / Home)
+  footer: {
+    alignItems: 'center',
+    paddingTop: hs(4),
+    paddingBottom: hs(8),
+  },
+
+  encryptionNote: {
+    fontSize: ms(11),
+    fontFamily: FONTS.regular,
+    color: COLORS.footerNote,
+    textAlign: 'center',
+  },
+
+  // Profile Picture Picker Modal (matching HomeScreen Logout modal)
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: COLORS.modalBackdropDark,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: ws(24),
+  },
+
+  modalCardWrapper: {
+    width: '100%',
+    backgroundColor: COLORS.black,
+    borderRadius: ms(24),
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: COLORS.glassBorder,
+  },
+
+  modalCardGradient: {
+    width: '100%',
+  },
+
+  modalCard: {
+    width: '100%',
+    backgroundColor: COLORS.glassBg,
+    paddingHorizontal: ws(22),
+    paddingVertical: hs(24),
+    alignItems: 'center',
+  },
+
+  modalIconCircle: {
+    width: ws(56),
+    height: ws(56),
+    borderRadius: ms(28),
+    backgroundColor: COLORS.primaryButton,
+    borderWidth: 1,
+    borderColor: COLORS.primaryButtonBorder,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: hs(14),
+  },
+
+  modalTitle: {
+    fontSize: ms(19),
+    fontFamily: FONTS.extraBold,
+    color: COLORS.white,
+    marginBottom: hs(6),
+  },
+
+  modalSubtitle: {
+    fontSize: ms(14),
+    fontFamily: FONTS.regular,
+    color: COLORS.white,
+    textAlign: 'center',
+    lineHeight: hs(20),
+    marginBottom: hs(18),
+  },
+
+  modalOptionsList: {
+    width: '100%',
+    gap: hs(10),
+  },
+
+  modalOptionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: ws(14),
+    height: hs(48),
+    borderRadius: ms(14),
+    backgroundColor: COLORS.primaryButton,
+    borderWidth: 1,
+    borderColor: COLORS.glassBorder,
+  },
+
+  modalOptionLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ws(12),
+  },
+
+  modalOptionText: {
+    fontSize: ms(14),
+    fontFamily: FONTS.semiBold,
+    color: COLORS.white,
+  },
+
+  modalOptionDestructive: {
+    backgroundColor: COLORS.inputRowError,
+    borderColor: COLORS.destructiveBorder,
+  },
+
+  modalOptionDestructiveText: {
+    fontSize: ms(14),
+    fontFamily: FONTS.semiBold,
+    color: COLORS.white,
+  },
+
+  modalCancelGradient: {
+    width: '100%',
+    borderRadius: ms(14),
+    overflow: 'hidden',
+    marginTop: hs(18),
+  },
+
+  modalCancelButton: {
+    width: '100%',
+    height: hs(48),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  modalCancelText: {
+    fontSize: ms(14),
+    fontFamily: FONTS.bold,
+    color: COLORS.onGradient,
+  },
 });
 
 export default styles;

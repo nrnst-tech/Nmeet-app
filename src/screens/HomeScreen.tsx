@@ -1,10 +1,10 @@
 
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 
 import {
   FlatList,
   Modal,
-  Platform,
+  Pressable,
   StatusBar,
   Text,
   TextInput,
@@ -12,14 +12,15 @@ import {
   View,
 } from 'react-native';
 
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import LinearGradient from 'react-native-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
-import CommonHeader from '../common/CommonHeader';
+import CommonBackground from '../customComponents/ScreenWrapper';
 import ProfileScreen from './ProfileScreen';
 
 import { ms, ws } from '../utills/measurements.design';
-import { createHomeStyles } from '../styles/HomeStyles';
+import { createHomeStyles, HOME_GRADIENT } from '../styles/HomeStyles';
 import { COLORS } from '../utills/color/color';
 
 export interface Contact {
@@ -103,9 +104,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
   onSelectContact,
   onLogout,
 }) => {
-  const insets = useSafeAreaInsets();
-
   const [search, setSearch] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
 
   const [logoutModalVisible, setLogoutModalVisible] =
     useState(false);
@@ -165,14 +165,11 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
     setProfileVisible(false);
   };
 
-  const statusBarHeight = Math.max(
-    insets.top,
-    Platform.OS === 'android'
-      ? StatusBar.currentHeight ?? 0
-      : 0,
+  const styles = useMemo(() => createHomeStyles(), []);
+  const renderSeparator = useCallback(
+    () => <View style={styles.separator} />,
+    [styles.separator],
   );
-
-  const styles = createHomeStyles();
 
   if (profileVisible && selectedContact) {
     return (
@@ -191,182 +188,221 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
   }
 
   return (
-    <View
-      style={{
-        flex: 1,
-        paddingTop: statusBarHeight,
-        backgroundColor: COLORS.white,
-      }}>
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="light-content" />
 
-      {/* Common Header */}
-      <CommonHeader
-        title="NMeet"
-        subtitle={userEmail || 'Contacts'}
-        avatarText="N"
-        rightContent={
-          onLogout ? (
-            <TouchableOpacity
-              style={styles.logoutButton}
-              onPress={() =>
-                setLogoutModalVisible(true)
-              }
-              activeOpacity={ws(0.75)}>
-              <Ionicons
-                name="log-out-outline"
-                size={ms(20)}
-                color={COLORS.error}
-              />
-            </TouchableOpacity>
-          ) : undefined
-        }
-      />
+      <CommonBackground />
 
-      {/* Search */}
-      <View style={styles.searchContainer}>
-        <View style={styles.searchBox}>
-          <Ionicons
-            name="search-outline"
-            size={ms(18)}
-            color={COLORS.textMuted}
-          />
+      {/* Brand Header (matching LoginScreen) */}
+      <View style={styles.header}>
+        <View style={styles.headerLeft}>
+          <View style={styles.headerLogo}>
+            <View style={styles.headerChatBubble}>
+              <View style={styles.headerChatDot} />
+              <View style={styles.headerChatDot} />
+              <View style={styles.headerChatDot} />
+            </View>
+            <View style={styles.headerOnlineDot} />
+          </View>
 
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search by name or number..."
-            placeholderTextColor={COLORS.textMuted}
-            value={search}
-            onChangeText={setSearch}
+          <View style={styles.headerTitleBlock}>
+            <Text style={styles.headerTitle} numberOfLines={1}>
+              NMeet
+            </Text>
+            <Text style={styles.headerSubtitle} numberOfLines={1}>
+              {userEmail || 'Contacts'}
+            </Text>
+          </View>
+        </View>
+
+        {onLogout && (
+          <TouchableOpacity
+            style={styles.logoutButton}
+            onPress={() => setLogoutModalVisible(true)}
+            activeOpacity={0.75}>
+            <Ionicons
+              name="log-out-outline"
+              size={ws(20)}
+              color={COLORS.customOrange}
+            />
+          </TouchableOpacity>
+        )}
+      </View>
+
+      {/* Main Glass Card */}
+      <View style={styles.cardWrapper}>
+        {/* <View style={styles.cardGlassHighlight} /> */}
+        <View style={styles.card}>
+          {/* Search */}
+          <View
+            style={[
+              styles.searchBox,
+              searchFocused && styles.searchBoxFocused,
+            ]}>
+            <Ionicons
+              name="search-outline"
+              size={ms(18)}
+              color="rgba(255,255,255,0.7)"
+            />
+
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search by name or number..."
+              placeholderTextColor="rgba(255,255,255,0.65)"
+              value={search}
+              onChangeText={setSearch}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setSearchFocused(false)}
+              autoCorrect={false}
+              returnKeyType="search"
+            />
+
+            {search.length > 0 && (
+              <TouchableOpacity
+                style={styles.clearSearchBtn}
+                onPress={() => setSearch('')}
+                activeOpacity={0.7}>
+                <Ionicons
+                  name="close-circle"
+                  size={ms(18)}
+                  color="rgba(255,255,255,0.65)"
+                />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* Contact Count */}
+          <Text style={styles.sectionLabel}>
+            Contacts ({filteredContacts.length})
+          </Text>
+
+          {/* Contacts List */}
+          <FlatList
+            style={styles.list}
+            data={filteredContacts}
+            keyExtractor={item => item.id}
+            contentContainerStyle={styles.listContent}
+            showsVerticalScrollIndicator={false}
+            ItemSeparatorComponent={renderSeparator}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                style={styles.contactCard}
+                onPress={() => onSelectContact(item)}
+                activeOpacity={ws(0.75)}>
+                <TouchableOpacity
+                  style={styles.avatarWrapper}
+                  onPress={() => {
+                    setSelectedContact(item);
+                    setProfileVisible(true);
+                  }}
+                  activeOpacity={ws(0.75)}>
+                  <LinearGradient
+                    colors={HOME_GRADIENT}
+                    start={{ x: ws(0), y: ws(0) }}
+                    end={{ x: ws(1), y: ws(1) }}
+                    style={styles.avatarCircle}>
+                    <Text style={styles.avatarText}>{item.initials}</Text>
+                  </LinearGradient>
+
+                  {item.isOnline && <View style={styles.onlineDot} />}
+                </TouchableOpacity>
+
+                <View style={styles.contactInfo}>
+                  <Text style={styles.contactName} numberOfLines={1}>
+                    {item.name}
+                  </Text>
+
+                  <Text style={styles.contactPhone} numberOfLines={1}>
+                    {item.phone}
+                  </Text>
+                </View>
+
+                <Ionicons
+                  name="chevron-forward"
+                  size={ws(18)}
+                  color="rgba(255,255,255,0.55)"
+                />
+              </TouchableOpacity>
+            )}
+            ListEmptyComponent={
+              <View style={styles.emptyState}>
+                <Ionicons
+                  name="people-outline"
+                  size={ms(32)}
+                  color="rgba(255,255,255,0.55)"
+                />
+
+                <Text style={styles.emptyStateText}>No contacts found</Text>
+              </View>
+            }
           />
         </View>
       </View>
 
-      {/* Contact Count */}
-      <Text style={styles.sectionLabel}>
-        Contacts ({filteredContacts.length})
-      </Text>
-
-      {/* Contacts List */}
-      <FlatList
-        data={filteredContacts}
-        keyExtractor={item => item.id}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <TouchableOpacity
-            style={styles.contactCard}
-            onPress={() => onSelectContact(item)}
-            activeOpacity={0.75}>
-
-            <TouchableOpacity
-              style={styles.avatarWrapper}
-              onPress={() => {
-                setSelectedContact(item);
-                setProfileVisible(true);
-              }}
-              activeOpacity={0.75}
-            >
-              <View style={styles.avatarCircle}>
-                <Text style={styles.avatarText}>
-                  {item.initials}
-                </Text>
-              </View>
-
-              {item.isOnline && (
-                <View style={styles.onlineDot} />
-              )}
-            </TouchableOpacity>
-
-            <View style={styles.contactInfo}>
-              <Text
-                style={styles.contactName}
-                numberOfLines={1}>
-                {item.name}
-              </Text>
-
-              <Text
-                style={styles.contactPhone}
-                numberOfLines={1}>
-                {item.phone}
-              </Text>
-            </View>
-
-            <Ionicons
-              name="chevron-forward"
-              size={ms(18)}
-              color={COLORS.textMuted}
-            />
-          </TouchableOpacity>
-        )}
-        ListEmptyComponent={
-          <View style={styles.emptyState}>
-            <Ionicons
-              name="people-outline"
-              size={ms(32)}
-              color={COLORS.textMuted}
-            />
-
-            <Text style={styles.emptyStateText}>
-              No contacts found
-            </Text>
-          </View>
-        }
-      />
+      {/* Footer (matching LoginScreen) */}
+      <View style={styles.footer}>
+        <Text style={styles.encryptionNote}>
+          @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
+        </Text>
+      </View>
 
       {/* Logout Confirmation Modal */}
       <Modal
         visible={logoutModalVisible}
         transparent
         animationType="fade"
-        onRequestClose={() =>
-          setLogoutModalVisible(false)
-        }>
+        onRequestClose={() => setLogoutModalVisible(false)}>
+        <Pressable
+          style={styles.alertBackdrop}
+          onPress={() => setLogoutModalVisible(false)}>
+          <Pressable style={styles.alertCardWrapper} onPress={() => { }}>
+            <CommonBackground />
+            <View style={styles.alertCard}>
+              <View style={styles.alertIconCircle}>
+                <Ionicons
+                  name="log-out-outline"
+                  size={ms(24)}
+                  color={COLORS.customOrange}
+                />
+              </View>
 
-        <View style={styles.alertBackdrop}>
-          <View style={styles.alertCard}>
+              <Text style={styles.alertTitle}>Log Out</Text>
 
-            <View style={styles.alertIconCircle}>
-              <Ionicons
-                name="log-out-outline"
-                size={ms(26)}
-                color={COLORS.error}
-              />
+              <Text style={styles.alertMessage}>
+                Are you sure you want to log out of your NMeet account?
+              </Text>
+
+              <View style={styles.alertActions}>
+                <TouchableOpacity
+                  style={styles.alertCancelButton}
+                  onPress={() => setLogoutModalVisible(false)}
+                  activeOpacity={0.75}>
+                  <Text style={styles.alertCancelText}>Cancel</Text>
+                </TouchableOpacity>
+
+                <LinearGradient
+                  colors={[...COLORS.warmGradient]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.alertConfirmGradient}>
+                  <TouchableOpacity
+                    style={styles.alertConfirmButton}
+                    onPress={handleConfirmLogout}
+                    activeOpacity={0.85}>
+                    <Ionicons
+                      name="log-out-outline"
+                      size={ms(17)}
+                      color={COLORS.onGradient}
+                    />
+                    <Text style={styles.alertConfirmText}>Log Out</Text>
+                  </TouchableOpacity>
+                </LinearGradient>
+              </View>
             </View>
-
-            <Text style={styles.alertTitle}>
-              Log Out
-            </Text>
-
-            <Text style={styles.alertMessage}>
-              Are you sure you want to log out of your NMeet account?
-            </Text>
-
-            <View style={styles.alertActions}>
-              <TouchableOpacity
-                style={styles.alertCancelButton}
-                onPress={() =>
-                  setLogoutModalVisible(false)
-                }
-                activeOpacity={ws(0.75)}>
-                <Text style={styles.alertCancelText}>
-                  Cancel
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.alertConfirmButton}
-                onPress={handleConfirmLogout}
-                activeOpacity={ws(0.75)}>
-                <Text style={styles.alertConfirmText}>
-                  Log Out
-                </Text>
-              </TouchableOpacity>
-            </View>
-
-          </View>
-        </View>
+          </Pressable>
+        </Pressable>
       </Modal>
-
-    </View>
+    </SafeAreaView>
   );
 };
 

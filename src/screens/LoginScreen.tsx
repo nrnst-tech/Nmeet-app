@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -13,15 +13,12 @@ import {
   ActivityIndicator,
 } from 'react-native';
 
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import MaterialIcons from '@react-native-vector-icons/material-icons';
 import LinearGradient from 'react-native-linear-gradient';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import styles from '../styles/LoginStyles';
 import { COLORS } from '../utills/color/color';
 import CommonBackground from '../customComponents/ScreenWrapper';
-import { ws } from '../utills/measurements.design';
+import { storage, STORAGE_KEYS } from '../utills/storage';
 
 export interface LoginScreenProps {
   onLoginSuccess?: (payload: { email: string }) => void;
@@ -36,15 +33,13 @@ const LoginScreen = ({ onLoginSuccess,
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
-  const insets = useSafeAreaInsets();
-
+  const [rememberMe, setRememberMe] = useState<boolean>(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const validateAndSubmit = () => {
+  const validateAndSubmit = async () => {
     const trimmedEmail = email.trim().toLowerCase();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     let hasError = false;
@@ -70,6 +65,14 @@ const LoginScreen = ({ onLoginSuccess,
     }
 
     setLoading(true);
+
+    // Remember me: save or clear the email
+    if (rememberMe) {
+      await storage.setItem(STORAGE_KEYS.REMEMBERED_EMAIL, trimmedEmail);
+    } else {
+      await storage.removeItem(STORAGE_KEYS.REMEMBERED_EMAIL);
+    }
+
     setTimeout(() => {
       setLoading(false);
       if (onLoginSuccess) {
@@ -79,6 +82,20 @@ const LoginScreen = ({ onLoginSuccess,
       }
     }, 600);
   };
+
+  useEffect(() => {
+    let isMounted = true;
+    (async () => {
+      const saved = await storage.getItem(STORAGE_KEYS.REMEMBERED_EMAIL);
+      if (isMounted && saved) {
+        setEmail(saved);
+        setRememberMe(true);
+      }
+    })();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleForgotPassword = () => {
     if (onForgotPassword) {
@@ -214,12 +231,26 @@ const LoginScreen = ({ onLoginSuccess,
                   )}
                 </View>
 
-                <TouchableOpacity
-                  style={styles.forgotRow}
-                  onPress={handleForgotPassword}
-                  disabled={loading}>
-                  <Text style={styles.forgotText}>Forgot Password?</Text>
-                </TouchableOpacity>
+                <View style={styles.optionsRow}>
+                  <TouchableOpacity
+                    style={styles.rememberRow}
+                    onPress={() => setRememberMe(prev => !prev)}
+                    disabled={loading}
+                    activeOpacity={0.7}
+                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                    accessibilityRole="checkbox">
+                    <View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}>
+                      {rememberMe && <Text style={styles.checkmark}>✓</Text>}
+                    </View>
+                    <Text style={styles.rememberText}>Remember me</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    onPress={handleForgotPassword}
+                    disabled={loading}>
+                    <Text style={styles.forgotText}>Forgot Password?</Text>
+                  </TouchableOpacity>
+                </View>
 
                 {/* Primary CTA */}
                 <LinearGradient
