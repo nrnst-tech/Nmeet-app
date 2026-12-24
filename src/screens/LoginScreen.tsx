@@ -254,7 +254,7 @@ const LoginScreen = ({ onLoginSuccess,
 
                 {/* Primary CTA */}
                 <LinearGradient
-                  colors={['#E5D8CE', '#A99A91', '#D5D8D9']}
+                  colors={[...COLORS.primaryCtaGradient]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={styles.primaryButtonGradient}

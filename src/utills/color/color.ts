@@ -82,6 +82,7 @@ export const COLORS = {
 
   // Glass & Warm Gradient theme tokens (shared by Login, Home, Profile)
   warmGradient: ['#E5D8CE', '#A99A91', '#D5D8D9'],
+  primaryCtaGradient: ['#0D6E7A', '#0F8A7E', '#146C78'],
   onGradient: '#3A302A',
   glassBg: 'rgba(255,255,255,0.10)',
   glassBorder: 'rgba(255,255,255,0.22)',

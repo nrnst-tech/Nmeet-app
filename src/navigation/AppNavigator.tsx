@@ -11,9 +11,16 @@ import ChatScreen from '../screens/ChatScreen';
 import HomeScreen, { Contact } from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
+import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 
-export type RouteName = 'Login' | 'Register' | 'Home' | 'Chat' | 'Profile';
+export type RouteName =
+  | 'Login'
+  | 'Register'
+  | 'ForgotPassword'
+  | 'Home'
+  | 'Chat'
+  | 'Profile';
 
 interface NavigationContextValue {
   currentRoute: RouteName;
@@ -44,6 +51,7 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
 }) => {
   const [stack, setStack] = useState<RouteName[]>([initialRoute]);
   const [userEmail, setUserEmail] = useState<string>('');
+  const [forgotPasswordEmail, setForgotPasswordEmail] = useState<string>('');
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
 
   const currentRoute = stack[stack.length - 1];
@@ -132,6 +140,16 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
             }
           />
         );
+      case 'ForgotPassword':
+        return (
+          <ForgotPasswordScreen
+            initialEmail={forgotPasswordEmail}
+            onResetSuccess={() => resetTo('Login')}
+            onNavigateToLogin={() =>
+              canGoBack ? goBack() : replace('Login')
+            }
+          />
+        );
       case 'Profile':
         return (
           <ProfileScreen
@@ -147,6 +165,10 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
               resetTo('Home');
             }}
             onNavigateToSignUp={() => navigate('Register')}
+            onForgotPassword={(email: string) => {
+              setForgotPasswordEmail(email);
+              navigate('ForgotPassword');
+            }}
           />
         );
     }

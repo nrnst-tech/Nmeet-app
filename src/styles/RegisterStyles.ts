@@ -34,9 +34,9 @@ const createRegisterStyles = () => {
     },
 
     logoWrapper: {
-      width: ws(64),
-      height: ws(64),
-      borderRadius: ms(20),
+      width: ws(60),
+      height: ws(60),
+      borderRadius: ws(18),
       backgroundColor: 'rgba(255,255,255,0.12)',
       borderWidth: ws(1),
       borderColor: 'rgba(255,255,255,0.25)',
@@ -203,12 +203,14 @@ const createRegisterStyles = () => {
     primaryButtonGradient: {
       borderRadius: ms(14),
       marginTop: hs(6),
+      borderWidth: 1,
+      borderColor: COLORS.primaryButtonBorder,
       overflow: 'hidden',
     },
 
     primaryButton: {
       height: hs(52),
-      backgroundColor: 'transparent',
+      backgroundColor: COLORS.transparent,
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -220,7 +222,7 @@ const createRegisterStyles = () => {
     primaryButtonText: {
       fontSize: ms(16),
       fontFamily: FONTS.bold,
-      color: COLORS.checkMark, // dark text on the light gradient
+      color: COLORS.white,
       letterSpacing: 0.2,
     },
 
@@ -241,7 +243,7 @@ const createRegisterStyles = () => {
     registerLinkText: {
       fontSize: ms(14),
       fontFamily: FONTS.bold,
-      color: COLORS.customOrange,
+      color: COLORS.accent,
       marginLeft: ws(5),
     },
 

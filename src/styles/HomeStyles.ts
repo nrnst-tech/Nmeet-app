@@ -333,7 +333,7 @@ export const createHomeStyles = () =>
     },
     alertMessage: {
       fontSize: ms(14),
-      fontFamily: FONTS.regular,
+      fontFamily: FONTS.medium,
       color: COLORS.white,
       textAlign: 'center',
       lineHeight: hs(20),

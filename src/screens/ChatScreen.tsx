@@ -150,6 +150,22 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
     [],
   );
 
+  const chatUser = useMemo(
+    () => ({
+      _id: 1,
+      name: userEmail || 'You',
+    }),
+    [userEmail],
+  );
+
+  const timeTextStyle = useMemo(
+    () => ({
+      left: styles.bubbleTimeLeft,
+      right: styles.bubbleTimeRight,
+    }),
+    [styles.bubbleTimeLeft, styles.bubbleTimeRight],
+  );
+
   useEffect(() => {
     return () => {
       webrtcRef.current?.cleanup();
@@ -157,7 +173,11 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
   }, []);
 
   const onSend = useCallback((newMessages: ChatMessage[] = []) => {
-    setMessages(prev => Chat.append(prev, newMessages));
+    const messagesWithStatus = newMessages.map(msg => ({
+      ...msg,
+      sent: true,
+    }));
+    setMessages(prev => Chat.append(prev, messagesWithStatus));
     Keyboard.dismiss();
   }, []);
 
@@ -236,6 +256,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         _id: 1,
         name: userEmail || 'You',
       },
+      sent: true,
       attachment: pendingAttachment,
     };
 
@@ -352,11 +373,32 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
     [styles],
   );
 
+  const renderTicks = useCallback(
+    (currentMessage: ChatMessage) => {
+      if (currentMessage.user._id !== 1) {
+        return null;
+      }
+
+      const isReceived = Boolean(currentMessage.received);
+      return (
+        <View style={styles.tickContainer}>
+          <Ionicons
+            name={isReceived ? 'checkmark-done' : 'checkmark'}
+            size={ms(14)}
+            color={isReceived ? COLORS.accent : COLORS.customOrange}
+          />
+        </View>
+      );
+    },
+    [styles.tickContainer],
+  );
+
   const renderBubble = useCallback(
     (props: BubbleProps<ChatMessage>) => (
       <Bubble
         {...props}
         renderCustomView={renderCustomView}
+        renderTicks={renderTicks}
         wrapperStyle={{
           left: styles.bubbleLeft,
           right: styles.bubbleRight,
@@ -367,7 +409,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         }}
       />
     ),
-    [renderCustomView, styles],
+    [renderCustomView, renderTicks, styles],
   );
 
   const renderActions = useCallback(
@@ -511,20 +553,16 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         <Chat
           messages={messages}
           onSend={onSend}
-          user={{
-            _id: 1,
-            name: userEmail || 'You',
-          }}
+          user={chatUser}
+          enableKeyboardProvider={false}
+          enableGestureHandlerRootView={false}
           colorScheme="dark"
           theme={chatTheme}
           darkTheme={chatTheme}
           icons={CHAT_ICONS}
           renderWallpaper={null}
           messagesContainerStyle={styles.messagesContainer}
-          timeTextStyle={{
-            left: styles.bubbleTimeLeft,
-            right: styles.bubbleTimeRight,
-          }}
+          timeTextStyle={timeTextStyle}
           renderActions={renderActions}
           renderBubble={renderBubble}
           renderInputToolbar={renderInputToolbar}

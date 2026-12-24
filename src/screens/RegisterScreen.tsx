@@ -4,7 +4,6 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   Text,
@@ -12,7 +11,10 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import CommonHeader from '../common/CommonHeader';
 import createRegisterStyles from '../styles/RegisterStyles';
 import { COLORS } from '../utills/color/color';
@@ -367,7 +369,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
                 {/* Primary CTA */}
                 <LinearGradient
-                  colors={['#E5D8CE', '#A99A91', '#D5D8D9']}
+                  colors={[...COLORS.primaryCtaGradient]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={styles.primaryButtonGradient}>

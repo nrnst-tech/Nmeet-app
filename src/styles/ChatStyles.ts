@@ -185,6 +185,11 @@ export const createChatStyles = () =>
     bubbleTimeRight: {
       color: COLORS.customOrange,
     },
+    tickContainer: {
+      marginLeft: ws(4),
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
     bubbleAttachmentWrapper: {
       padding: ms(6),
       maxWidth: ws(230),
