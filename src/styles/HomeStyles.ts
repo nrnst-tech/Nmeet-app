@@ -191,6 +191,12 @@ export const createHomeStyles = () =>
       borderRadius: ms(23),
       justifyContent: 'center',
       alignItems: 'center',
+      overflow: 'hidden',
+    },
+    avatarImage: {
+      width: ws(46),
+      height: ws(46),
+      borderRadius: ms(23),
     },
     avatarText: {
       fontSize: ms(16),
@@ -212,11 +218,22 @@ export const createHomeStyles = () =>
       flex: 1,
       marginRight: ws(8),
     },
+    contactNameRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: ws(8),
+      marginBottom: hs(3),
+    },
     contactName: {
       fontSize: ms(15),
       fontFamily: FONTS.semiBold,
       color: COLORS.white,
-      marginBottom: hs(3),
+      flexShrink: 1,
+    },
+    contactStatusText: {
+      fontSize: ms(11),
+      fontFamily: FONTS.semiBold,
+      color: TEXT_MUTED,
     },
     contactPhone: {
       fontSize: ms(13),
@@ -388,7 +405,7 @@ export const createHomeStyles = () =>
     alertConfirmText: {
       fontSize: ms(15),
       fontFamily: FONTS.bold,
-      color: COLORS.onGradient,
+      color: COLORS.white,
       letterSpacing: ws(0.3),
     },
   });

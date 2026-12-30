@@ -3,6 +3,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 
 import {
   FlatList,
+  Image,
   Modal,
   Pressable,
   StatusBar,
@@ -33,6 +34,7 @@ export interface Contact {
   lastMessage: string;
   lastSeen: string;
   isOnline: boolean;
+  image?: string | null;
 }
 
 export interface HomeScreenProps {
@@ -99,11 +101,29 @@ const CONTACTS: Contact[] = [
   },
 ];
 
+let persistedContacts: Contact[] = CONTACTS;
+
+const getStatusColor = (status: string): string => {
+  switch (status.trim().toLowerCase()) {
+    case 'online':
+      return COLORS.statusOnline;
+    case 'busy':
+      return COLORS.statusBusy;
+    case 'away':
+      return COLORS.statusAway;
+    case 'do not disturb':
+      return COLORS.statusDnd;
+    default:
+      return COLORS.statusOffline;
+  }
+};
+
 const HomeScreen: React.FC<HomeScreenProps> = ({
   userEmail,
   onSelectContact,
   onLogout,
 }) => {
+  const [contacts, setContacts] = useState<Contact[]>(persistedContacts);
   const [search, setSearch] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
 
@@ -114,32 +134,19 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
   const [profileVisible, setProfileVisible] =
     useState(false);
 
-  // Profile Information
-  const [profileName, setProfileName] =
-    useState('NMeet User');
-
-  const [profilePhone, setProfilePhone] =
-    useState('');
-
-  const [profileStatus, setProfileStatus] =
-    useState('Online');
-
-  const [profileImage, setProfileImage] =
-    useState<string | null>(null);
-
   const filteredContacts = useMemo(() => {
     const query = search.trim().toLowerCase();
 
     if (!query) {
-      return CONTACTS;
+      return contacts;
     }
 
-    return CONTACTS.filter(
+    return contacts.filter(
       contact =>
         contact.name.toLowerCase().includes(query) ||
         contact.phone.toLowerCase().includes(query),
     );
-  }, [search]);
+  }, [contacts, search]);
 
   const [selectedContact, setSelectedContact] =
     useState<Contact | null>(null);
@@ -157,10 +164,36 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
     status: string;
     image: string | null;
   }) => {
-    setProfileName(profile.name);
-    setProfilePhone(profile.phone);
-    setProfileStatus(profile.status);
-    setProfileImage(profile.image);
+    if (selectedContact) {
+      const updatedName = profile.name.trim() || selectedContact.name;
+      const updatedInitials =
+        updatedName
+          .split(' ')
+          .filter(Boolean)
+          .map(word => word[0])
+          .join('')
+          .substring(0, 2)
+          .toUpperCase() || selectedContact.initials;
+
+      const updatedContact: Contact = {
+        ...selectedContact,
+        name: updatedName,
+        phone: profile.phone.trim() || selectedContact.phone,
+        initials: updatedInitials,
+        status: profile.status,
+        isOnline: profile.status === 'Online',
+        image: profile.image,
+      };
+
+      setContacts(prev => {
+        const next = prev.map(contact =>
+          contact.id === selectedContact.id ? updatedContact : contact,
+        );
+        persistedContacts = next;
+        return next;
+      });
+      setSelectedContact(updatedContact);
+    }
 
     setProfileVisible(false);
   };
@@ -178,6 +211,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
         userEmail={selectedContact.email}
         userPhone={selectedContact.phone}
         userInitials={selectedContact.initials}
+        userStatus={selectedContact.status}
+        userImage={selectedContact.image}
         onBack={() => {
           setProfileVisible(false);
           setSelectedContact(null);
@@ -296,21 +331,36 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
                     setProfileVisible(true);
                   }}
                   activeOpacity={ws(0.75)}>
-                  <LinearGradient
-                    colors={HOME_GRADIENT}
-                    start={{ x: ws(0), y: ws(0) }}
-                    end={{ x: ws(1), y: ws(1) }}
-                    style={styles.avatarCircle}>
-                    <Text style={styles.avatarText}>{item.initials}</Text>
-                  </LinearGradient>
+                  {item.image ? (
+                    <Image
+                      source={{ uri: item.image }}
+                      style={styles.avatarImage}
+                    />
+                  ) : (
+                    <LinearGradient
+                      colors={HOME_GRADIENT}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                      style={styles.avatarCircle}>
+                      <Text style={styles.avatarText}>{item.initials}</Text>
+                    </LinearGradient>
+                  )}
 
-                  {item.isOnline && <View style={styles.onlineDot} />}
+                  <View
+                    style={[
+                      styles.onlineDot,
+                      { backgroundColor: getStatusColor(item.status) },
+                    ]}
+                  />
                 </TouchableOpacity>
 
                 <View style={styles.contactInfo}>
-                  <Text style={styles.contactName} numberOfLines={1}>
-                    {item.name}
-                  </Text>
+                  <View style={styles.contactNameRow}>
+                    <Text style={styles.contactName} numberOfLines={1}>
+                      {item.name}
+                    </Text>
+
+                  </View>
 
                   <Text style={styles.contactPhone} numberOfLines={1}>
                     {item.phone}
@@ -379,21 +429,16 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
                   activeOpacity={0.75}>
                   <Text style={styles.alertCancelText}>Cancel</Text>
                 </TouchableOpacity>
-
                 <LinearGradient
-                  colors={[...COLORS.warmGradient]}
+                  colors={[...COLORS.primaryCtaGradient]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
-                  style={styles.alertConfirmGradient}>
+                  style={styles.primaryButtonGradient}>
                   <TouchableOpacity
                     style={styles.alertConfirmButton}
                     onPress={handleConfirmLogout}
                     activeOpacity={0.85}>
-                    <Ionicons
-                      name="log-out-outline"
-                      size={ms(17)}
-                      color={COLORS.onGradient}
-                    />
+
                     <Text style={styles.alertConfirmText}>Log Out</Text>
                   </TouchableOpacity>
                 </LinearGradient>

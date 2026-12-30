@@ -4,6 +4,7 @@ import AsyncStorage, {
 
 export const STORAGE_KEYS = {
   REMEMBERED_EMAIL: 'remembered_email',
+  HAS_SEEN_SPLASH: 'has_seen_splash',
 } as const;
 
 const appStorage =

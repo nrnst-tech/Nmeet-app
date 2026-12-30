@@ -3,9 +3,7 @@ import {
   Alert,
   Image,
   KeyboardAvoidingView,
-  Modal,
   Platform,
-  Pressable,
   ScrollView,
   StatusBar,
   Text,
@@ -23,8 +21,9 @@ import {
 } from 'react-native-image-picker';
 
 import CommonBackground from '../customComponents/ScreenWrapper';
-import { hs, ms, ws } from '../utills/measurements.design';
+import { ms, ws } from '../utills/measurements.design';
 import { COLORS } from '../utills/color/color';
+import ProfilePictureModal from '../utills/ProfilePictureModal';
 import ProfileStyles from '../styles/ProfileStyles';
 
 export interface ProfileScreenProps {
@@ -32,6 +31,8 @@ export interface ProfileScreenProps {
   userEmail: string;
   userPhone: string;
   userInitials: string;
+  userStatus?: string;
+  userImage?: string | null;
   onBack: () => void;
   onSave: (profile: {
     name: string;
@@ -50,19 +51,36 @@ const STATUS_OPTIONS = [
   { label: 'Offline', color: COLORS.statusOffline, icon: 'ellipse' },
 ];
 
+const resolveInitialStatus = (rawStatus?: string): string => {
+  if (!rawStatus) {
+    return 'Online';
+  }
+  const matched = STATUS_OPTIONS.find(
+    opt => opt.label.toLowerCase() === rawStatus.trim().toLowerCase(),
+  );
+  if (matched) {
+    return matched.label;
+  }
+  return rawStatus.toLowerCase().startsWith('last seen') ? 'Offline' : 'Online';
+};
+
 const ProfileScreen: React.FC<ProfileScreenProps> = ({
   userName,
   userEmail,
   userPhone,
   userInitials,
+  userStatus,
+  userImage,
   onBack,
   onSave,
 }) => {
   const [name, setName] = useState(userName);
   const [email] = useState(userEmail);
   const [phone, setPhone] = useState(userPhone);
-  const [status, setStatus] = useState('Online');
-  const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [status, setStatus] = useState(() => resolveInitialStatus(userStatus));
+  const [profileImage, setProfileImage] = useState<string | null>(
+    userImage ?? null,
+  );
   const [imageModalVisible, setImageModalVisible] = useState(false);
   const [focusedField, setFocusedField] = useState<'name' | 'phone' | null>(
     null,
@@ -350,15 +368,17 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </View>
 
           {/* Save Button */}
+
           <LinearGradient
-            colors={[...COLORS.warmGradient]}
-            start={{ x: ws(0), y: hs(0) }}
-            end={{ x: ws(1), y: hs(1) }}
+            colors={[...COLORS.primaryCtaGradient]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={ProfileStyles.saveButtonGradient}>
             <TouchableOpacity
               style={ProfileStyles.saveButton}
               onPress={handleSave}
-              activeOpacity={ws(0.85)}>
+              activeOpacity={0.85}>
+
               <Text style={ProfileStyles.saveButtonText}>Save Changes</Text>
             </TouchableOpacity>
           </LinearGradient>
@@ -373,114 +393,13 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
       </KeyboardAvoidingView>
 
       {/* Profile Picture Picker Modal */}
-      <Modal
+      <ProfilePictureModal
         visible={imageModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setImageModalVisible(false)}>
-        <Pressable
-          style={ProfileStyles.modalBackdrop}
-          onPress={() => setImageModalVisible(false)}>
-          <Pressable style={ProfileStyles.modalCardWrapper} onPress={() => { }}>
-            <CommonBackground />
-            <View style={ProfileStyles.modalCard}>
-              <View style={ProfileStyles.modalIconCircle}>
-                <Ionicons
-                  name="camera-outline"
-                  size={ms(24)}
-                  color={COLORS.customOrange}
-                />
-              </View>
-
-              <Text style={ProfileStyles.modalTitle}>Profile Picture</Text>
-              <Text style={ProfileStyles.modalSubtitle}>
-                Choose how you want to update your photo
-              </Text>
-
-              <View style={ProfileStyles.modalOptionsList}>
-                <TouchableOpacity
-                  style={ProfileStyles.modalOptionButton}
-                  onPress={handleTakePhoto}
-                  activeOpacity={0.75}>
-                  <View style={ProfileStyles.modalOptionLeft}>
-                    <Ionicons
-                      name="camera-outline"
-                      size={ms(19)}
-                      color={COLORS.customOrange}
-                    />
-                    <Text style={ProfileStyles.modalOptionText}>
-                      Take Photo
-                    </Text>
-                  </View>
-                  <Ionicons
-                    name="chevron-forward"
-                    size={ms(17)}
-                    color={COLORS.rememberText}
-                  />
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={ProfileStyles.modalOptionButton}
-                  onPress={handleChooseFromGallery}
-                  activeOpacity={0.75}>
-                  <View style={ProfileStyles.modalOptionLeft}>
-                    <Ionicons
-                      name="images-outline"
-                      size={ms(19)}
-                      color={COLORS.customOrange}
-                    />
-                    <Text style={ProfileStyles.modalOptionText}>
-                      Choose from Gallery
-                    </Text>
-                  </View>
-                  <Ionicons
-                    name="chevron-forward"
-                    size={ms(17)}
-                    color={COLORS.rememberText}
-                  />
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={[
-                    ProfileStyles.modalOptionButton,
-                    ProfileStyles.modalOptionDestructive,
-                  ]}
-                  onPress={handleRemovePhoto}
-                  activeOpacity={0.75}>
-                  <View style={ProfileStyles.modalOptionLeft}>
-                    <Ionicons
-                      name="trash-outline"
-                      size={ws(19)}
-                      color={COLORS.error}
-                    />
-                    <Text style={ProfileStyles.modalOptionDestructiveText}>
-                      Remove Photo
-                    </Text>
-                  </View>
-                  <Ionicons
-                    name="chevron-forward"
-                    size={ws(17)}
-                    color={COLORS.white}
-                  />
-                </TouchableOpacity>
-              </View>
-
-              <LinearGradient
-                colors={[...COLORS.warmGradient]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={ProfileStyles.modalCancelGradient}>
-                <TouchableOpacity
-                  style={ProfileStyles.modalCancelButton}
-                  onPress={() => setImageModalVisible(false)}
-                  activeOpacity={0.85}>
-                  <Text style={ProfileStyles.modalCancelText}>Cancel</Text>
-                </TouchableOpacity>
-              </LinearGradient>
-            </View>
-          </Pressable>
-        </Pressable>
-      </Modal>
+        onClose={() => setImageModalVisible(false)}
+        onTakePhoto={handleTakePhoto}
+        onChooseFromGallery={handleChooseFromGallery}
+        onRemovePhoto={handleRemovePhoto}
+      />
     </SafeAreaView>
   );
 };

@@ -6,13 +6,17 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { BackHandler, StatusBar } from 'react-native';
+import { BackHandler, StatusBar, StyleSheet, View } from 'react-native';
+import CommonBackground from '../customComponents/ScreenWrapper';
 import ChatScreen from '../screens/ChatScreen';
 import HomeScreen, { Contact } from '../screens/HomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
 import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import SplashScreen from '../screens/SplashScreen';
+import { COLORS } from '../utills/color/color';
+import { storage, STORAGE_KEYS } from '../utills/storage';
 
 export type RouteName =
   | 'Login'
@@ -50,9 +54,32 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
   initialRoute = 'Login',
 }) => {
   const [stack, setStack] = useState<RouteName[]>([initialRoute]);
+  const [checkingSplash, setCheckingSplash] = useState<boolean>(true);
+  const [showSplash, setShowSplash] = useState<boolean>(false);
   const [userEmail, setUserEmail] = useState<string>('');
   const [forgotPasswordEmail, setForgotPasswordEmail] = useState<string>('');
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    (async () => {
+      const hasSeenSplash = await storage.getItem(STORAGE_KEYS.HAS_SEEN_SPLASH);
+      if (isMounted) {
+        if (!hasSeenSplash) {
+          setShowSplash(true);
+        }
+        setCheckingSplash(false);
+      }
+    })();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const handleSplashFinish = useCallback(async () => {
+    await storage.setItem(STORAGE_KEYS.HAS_SEEN_SPLASH, 'true');
+    setShowSplash(false);
+  }, []);
 
   const currentRoute = stack[stack.length - 1];
   const canGoBack = stack.length > 1;
@@ -177,9 +204,24 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
 
   return (
     <NavigationContext.Provider value={value}>
-      {renderScreen()}
+      {checkingSplash ? (
+        <View style={navigatorStyles.splashPlaceholder}>
+          <CommonBackground />
+        </View>
+      ) : showSplash ? (
+        <SplashScreen onFinish={handleSplashFinish} />
+      ) : (
+        renderScreen()
+      )}
     </NavigationContext.Provider>
   );
 };
+
+const navigatorStyles = StyleSheet.create({
+  splashPlaceholder: {
+    flex: 1,
+    backgroundColor: COLORS.black,
+  },
+});
 
 export default AppNavigator;

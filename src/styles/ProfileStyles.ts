@@ -278,7 +278,7 @@ const styles = StyleSheet.create({
   },
 
   saveButtonText: {
-    color: COLORS.onGradient,
+    color: COLORS.white,
     fontSize: ms(15),
     fontFamily: FONTS.bold,
     letterSpacing: 0.3,
@@ -413,7 +413,7 @@ const styles = StyleSheet.create({
   modalCancelText: {
     fontSize: ms(14),
     fontFamily: FONTS.bold,
-    color: COLORS.onGradient,
+    color: COLORS.white,
   },
 });
 
