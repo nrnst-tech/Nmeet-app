@@ -1,6 +1,10 @@
 import React from 'react';
 import { Alert, Image, Text, TouchableOpacity, View } from 'react-native';
-import { pick, types as docTypes } from '@react-native-documents/picker';
+import {
+  pick,
+  saveDocuments,
+  types as docTypes,
+} from '@react-native-documents/picker';
 import { IMessage } from '@kesha-antonov/react-native-chat';
 import { launchImageLibrary } from 'react-native-image-picker';
 import LinearGradient from 'react-native-linear-gradient';
@@ -9,6 +13,7 @@ import { Contact } from '../screens/HomeScreen';
 import { createChatStyles } from '../styles/ChatStyles';
 import { COLORS } from './color/color';
 import { ms } from './measurements.design';
+import { STRINGS } from './common/strings';
 
 export type AttachmentType = 'image' | 'video' | 'document';
 
@@ -96,6 +101,13 @@ export const pickMediaAttachment = async (
       mediaType,
       selectionLimit: 1,
     });
+    if (result.errorCode) {
+      Alert.alert(
+        STRINGS.chat.mediaErrorTitle,
+        result.errorMessage || STRINGS.chat.mediaErrorMessage,
+      );
+      return null;
+    }
     const asset = result.assets?.[0];
     if (result.didCancel || !asset?.uri) {
       return null;
@@ -105,15 +117,14 @@ export const pickMediaAttachment = async (
       uri: asset.uri,
       name:
         asset.fileName ||
-        (mediaType === 'photo' ? 'image.jpg' : 'video.mp4'),
+        (mediaType === 'photo'
+          ? STRINGS.chat.defaultImageName
+          : STRINGS.chat.defaultVideoName),
       mimeType: asset.type,
       size: asset.fileSize,
     };
   } catch {
-    Alert.alert(
-      'Media Error',
-      'Unable to pick media. Please check permissions and try again.',
-    );
+    Alert.alert(STRINGS.chat.mediaErrorTitle, STRINGS.chat.mediaErrorMessage);
     return null;
   }
 };
@@ -128,17 +139,51 @@ export const pickDocumentAttachment =
       return {
         type: 'document',
         uri: file.uri,
-        name: file.name || 'document',
+        name: file.name || STRINGS.chat.defaultDocumentName,
         mimeType: file.type || undefined,
         size: file.size || undefined,
       };
     } catch (error: any) {
       if (error?.code !== 'OPERATION_CANCELED') {
-        Alert.alert('Document Error', 'Unable to pick document.');
+        Alert.alert(
+          STRINGS.chat.documentErrorTitle,
+          STRINGS.chat.documentErrorMessage,
+        );
       }
       return null;
     }
   };
+
+export const downloadAttachmentToFileManager = async (
+  attachment: ChatAttachment,
+): Promise<boolean> => {
+  try {
+    const [saved] = await saveDocuments({
+      sourceUris: [attachment.uri],
+      fileName: attachment.name,
+      mimeType: attachment.mimeType,
+      copy: true,
+    });
+    if (saved?.error) {
+      Alert.alert(STRINGS.chat.downloadErrorTitle, saved.error);
+      return false;
+    }
+    Alert.alert(
+      STRINGS.chat.downloadSuccessTitle,
+      STRINGS.chat.downloadSuccessMessage(saved?.name || attachment.name),
+    );
+    return true;
+  } catch (error: any) {
+    if (error?.code === 'OPERATION_CANCELED') {
+      return false;
+    }
+    Alert.alert(
+      STRINGS.chat.downloadErrorTitle,
+      STRINGS.chat.downloadErrorMessage,
+    );
+    return false;
+  }
+};
 
 export const ChatHeader: React.FC<{
   contact: Contact;
@@ -210,21 +255,28 @@ export const ChatHeader: React.FC<{
 export const ChatBubbleAttachment: React.FC<{
   attachment: ChatAttachment;
   styles: ChatStyles;
-}> = ({ attachment, styles }) => {
+  onPress?: (attachment: ChatAttachment) => void;
+}> = ({ attachment, styles, onPress }) => {
   if (attachment.type === 'image') {
     return (
-      <View style={styles.bubbleAttachmentWrapper}>
+      <TouchableOpacity
+        style={styles.bubbleAttachmentWrapper}
+        onPress={() => onPress?.(attachment)}
+        activeOpacity={0.85}>
         <Image
           source={{ uri: attachment.uri }}
           style={styles.bubbleImage}
           resizeMode="cover"
         />
-      </View>
+      </TouchableOpacity>
     );
   }
 
   return (
-    <View style={styles.bubbleAttachmentWrapper}>
+    <TouchableOpacity
+      style={styles.bubbleAttachmentWrapper}
+      onPress={() => onPress?.(attachment)}
+      activeOpacity={0.85}>
       <View style={styles.bubbleFileCard}>
         <View style={styles.bubbleFileBadge}>
           <Ionicons
@@ -242,11 +294,13 @@ export const ChatBubbleAttachment: React.FC<{
             {attachment.name}
           </Text>
           <Text style={styles.bubbleFileMeta} numberOfLines={1}>
-            {attachment.type === 'video' ? 'Video' : 'Document'}
+            {attachment.type === 'video'
+              ? STRINGS.chat.attachmentVideo
+              : STRINGS.chat.attachmentDocument}
             {attachment.size ? ` • ${formatFileSize(attachment.size)}` : ''}
           </Text>
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };

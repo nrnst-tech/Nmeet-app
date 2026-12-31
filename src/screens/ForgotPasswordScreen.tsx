@@ -16,6 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CommonBackground from '../customComponents/ScreenWrapper';
 import styles from '../styles/ForgotPasswordStyles';
 import { COLORS } from '../utills/color/color';
+import { STRINGS } from '../utills/common/strings';
 
 export interface ForgotPasswordScreenProps {
   initialEmail?: string;
@@ -45,26 +46,26 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
     let hasError = false;
 
     if (!cleanedOtp) {
-      setOtpError('OTP is required.');
+      setOtpError(STRINGS.validation.otpRequired);
       hasError = true;
     } else if (cleanedOtp.length < 4) {
-      setOtpError('Please enter a valid OTP.');
+      setOtpError(STRINGS.validation.otpInvalid);
       hasError = true;
     }
 
     if (!newPassword) {
-      setNewPasswordError('New password is required.');
+      setNewPasswordError(STRINGS.validation.newPasswordRequired);
       hasError = true;
     } else if (newPassword.length < 6) {
-      setNewPasswordError('Password must be at least 6 characters.');
+      setNewPasswordError(STRINGS.validation.passwordMinLength);
       hasError = true;
     }
 
     if (!confirmPassword) {
-      setConfirmPasswordError('Please confirm your new password.');
+      setConfirmPasswordError(STRINGS.validation.confirmNewPasswordRequired);
       hasError = true;
     } else if (confirmPassword !== newPassword) {
-      setConfirmPasswordError('Passwords do not match.');
+      setConfirmPasswordError(STRINGS.validation.passwordsMismatch);
       hasError = true;
     }
 
@@ -76,11 +77,11 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
     setTimeout(() => {
       setLoading(false);
       Alert.alert(
-        'Password Reset',
-        'Your password has been updated successfully.',
+        STRINGS.forgotPassword.resetSuccessTitle,
+        STRINGS.forgotPassword.resetSuccessMessage,
         [
           {
-            text: 'OK',
+            text: STRINGS.common.ok,
             onPress: () => {
               if (onResetSuccess) {
                 onResetSuccess();
@@ -119,11 +120,11 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
                 </View>
                 <View style={styles.onlineBadge} />
               </View>
-              <Text style={styles.appName}>Forgot Password</Text>
+              <Text style={styles.appName}>{STRINGS.forgotPassword.title}</Text>
               <Text style={styles.tagline}>
                 {initialEmail
-                  ? `Enter the OTP sent to ${initialEmail} and set a new password`
-                  : 'Enter your OTP and create a new password'}
+                  ? STRINGS.forgotPassword.taglineWithEmail(initialEmail)
+                  : STRINGS.forgotPassword.taglineDefault}
               </Text>
             </View>
 
@@ -134,7 +135,9 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
               <View style={styles.card}>
                 {/* Enter OTP */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Enter OTP</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.forgotPassword.otpLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -143,7 +146,7 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Enter OTP"
+                      placeholder={STRINGS.forgotPassword.otpPlaceholder}
                       placeholderTextColor={COLORS.placeholder}
                       keyboardType="number-pad"
                       maxLength={6}
@@ -167,7 +170,9 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
 
                 {/* New Password */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>New Password</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.forgotPassword.newPasswordLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -176,7 +181,7 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Enter new password"
+                      placeholder={STRINGS.forgotPassword.newPasswordPlaceholder}
                       placeholderTextColor={COLORS.placeholder}
                       secureTextEntry={!showNewPassword}
                       autoCapitalize="none"
@@ -197,7 +202,9 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
                       onPress={() => setShowNewPassword(prev => !prev)}
                       disabled={loading}>
                       <Text style={styles.togglePasswordText}>
-                        {showNewPassword ? 'Hide' : 'Show'}
+                        {showNewPassword
+                          ? STRINGS.common.hide
+                          : STRINGS.common.show}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -208,7 +215,9 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
 
                 {/* Confirm Password */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Confirm Password</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.forgotPassword.confirmPasswordLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -218,7 +227,9 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Confirm new password"
+                      placeholder={
+                        STRINGS.forgotPassword.confirmPasswordPlaceholder
+                      }
                       placeholderTextColor={COLORS.placeholder}
                       secureTextEntry={!showConfirmPassword}
                       autoCapitalize="none"
@@ -240,7 +251,9 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
                       onPress={() => setShowConfirmPassword(prev => !prev)}
                       disabled={loading}>
                       <Text style={styles.togglePasswordText}>
-                        {showConfirmPassword ? 'Hide' : 'Show'}
+                        {showConfirmPassword
+                          ? STRINGS.common.hide
+                          : STRINGS.common.show}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -267,7 +280,7 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
                       <ActivityIndicator color={COLORS.white} />
                     ) : (
                       <Text style={styles.primaryButtonText}>
-                        Reset Password
+                        {STRINGS.forgotPassword.submitButton}
                       </Text>
                     )}
                   </TouchableOpacity>
@@ -275,14 +288,14 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
 
                 <View style={styles.backToLoginRow}>
                   <Text style={styles.backToLoginPromptText}>
-                    Remember your password?
+                    {STRINGS.forgotPassword.rememberPrompt}
                   </Text>
                   <TouchableOpacity
                     onPress={onNavigateToLogin}
                     disabled={loading}
                     activeOpacity={0.7}>
                     <Text style={styles.backToLoginLinkText}>
-                      Back to Login
+                      {STRINGS.forgotPassword.backToLogin}
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -293,7 +306,7 @@ const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
           {/* Footer */}
           <View style={styles.footer}>
             <Text style={styles.encryptionNote}>
-              @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
+              {STRINGS.common.copyright}
             </Text>
           </View>
         </ScrollView>

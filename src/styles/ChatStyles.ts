@@ -330,7 +330,7 @@ export const createChatStyles = () =>
     primaryButtonGradient: {
       height: hs(52),
       width: '100%',
-      borderRadius: ms(30),
+      borderRadius: ws(30),
       borderWidth: 1,
       borderColor: COLORS.primaryButtonBorder,
       overflow: 'hidden',
@@ -342,10 +342,20 @@ export const createChatStyles = () =>
         height: hs(4),
       },
       shadowOpacity: 0.3,
-      shadowRadius: ms(8),
-      elevation: 5,
+      shadowRadius: ws(8),
+      elevation: ws(5),
     },
-
+    primaryButton: {
+      flex: 1,
+      width: '100%',
+      borderRadius: ws(30),
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: COLORS.transparent,
+    },
+    primaryButtonDisabled: {
+      opacity: ws(0.75),
+    },
 
     /* Selected File Preview Modal (dark glass + CommonBackground) */
     previewBackdrop: {
@@ -362,7 +372,7 @@ export const createChatStyles = () =>
     },
     previewCard: {
       backgroundColor: COLORS.glassBg,
-      padding: ms(20),
+      padding: ws(20),
     },
     previewHeader: {
       flexDirection: 'row',
@@ -387,8 +397,9 @@ export const createChatStyles = () =>
     },
     previewImage: {
       width: '100%',
-      height: hs(240),
+      height: hs(260),
       borderRadius: ms(14),
+      overflow: 'hidden',
       backgroundColor: COLORS.cardBg,
       marginBottom: hs(14),
     },
@@ -437,7 +448,6 @@ export const createChatStyles = () =>
     },
     previewActions: {
       flexDirection: 'row',
-      gap: ws(10),
     },
     previewCancelGradient: {
       flex: 1,
@@ -479,9 +489,53 @@ export const createChatStyles = () =>
       alignItems: 'center',
     },
     previewSendButtonText: {
-      fontSize: ms(14),
+      fontSize: ms(15),
       fontFamily: FONTS.bold,
-      color: COLORS.onGradient,
+      color: COLORS.white,
+    },
+
+    /* Attachment Viewer Modal (tap bubble image / video / document) */
+    viewerTitle: {
+      flex: 1,
+      marginRight: ws(12),
+      fontSize: ms(16),
+      fontFamily: FONTS.extraBold,
+      color: COLORS.white,
+    },
+    viewerImageContainer: {
+      width: '100%',
+      height: hs(300),
+      borderRadius: ws(16),
+      borderWidth: ws(1),
+      borderColor: COLORS.white,
+      backgroundColor: COLORS.cardBg,
+      overflow: 'hidden',
+      marginBottom: hs(18),
+    },
+    viewerImage: {
+      width: '100%',
+      height: '100%',
+    },
+    viewerDownloadGradient: {
+      width: '100%',
+      height: hs(48),
+      borderRadius: ms(30),
+      borderWidth: 1,
+      borderColor: COLORS.primaryButtonBorder,
+      overflow: 'hidden',
+    },
+    viewerDownloadButton: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: ws(8),
+    },
+    viewerDownloadText: {
+      fontSize: ms(15),
+      fontFamily: FONTS.bold,
+      color: COLORS.white,
+      letterSpacing: 0.3,
     },
 
     /* WebRTC Call Modal */

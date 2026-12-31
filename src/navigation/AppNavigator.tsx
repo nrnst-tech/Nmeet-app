@@ -17,14 +17,11 @@ import ProfileScreen from '../screens/ProfileScreen';
 import SplashScreen from '../screens/SplashScreen';
 import { COLORS } from '../utills/color/color';
 import { storage, STORAGE_KEYS } from '../utills/storage';
+import { STRINGS } from '../utills/common/strings';
 
-export type RouteName =
-  | 'Login'
-  | 'Register'
-  | 'ForgotPassword'
-  | 'Home'
-  | 'Chat'
-  | 'Profile';
+const ROUTES = STRINGS.navigation.routes;
+
+export type RouteName = (typeof ROUTES)[keyof typeof ROUTES];
 
 interface NavigationContextValue {
   currentRoute: RouteName;
@@ -41,7 +38,7 @@ const NavigationContext = createContext<NavigationContextValue | undefined>(
 export const useAppNavigation = (): NavigationContextValue => {
   const ctx = useContext(NavigationContext);
   if (!ctx) {
-    throw new Error('useAppNavigation must be used within AppNavigator');
+    throw new Error(STRINGS.navigation.contextError);
   }
   return ctx;
 };
@@ -51,7 +48,7 @@ interface AppNavigatorProps {
 }
 
 const AppNavigator: React.FC<AppNavigatorProps> = ({
-  initialRoute = 'Login',
+  initialRoute = ROUTES.login,
 }) => {
   const [stack, setStack] = useState<RouteName[]>([initialRoute]);
   const [checkingSplash, setCheckingSplash] = useState<boolean>(true);
@@ -77,7 +74,10 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
   }, []);
 
   const handleSplashFinish = useCallback(async () => {
-    await storage.setItem(STORAGE_KEYS.HAS_SEEN_SPLASH, 'true');
+    await storage.setItem(
+      STORAGE_KEYS.HAS_SEEN_SPLASH,
+      STRINGS.navigation.splashSeenValue,
+    );
     setShowSplash(false);
   }, []);
 
@@ -104,7 +104,7 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener(
-      'hardwareBackPress',
+      STRINGS.navigation.hardwareBackPress,
       () => {
         if (canGoBack) {
           goBack();
@@ -129,72 +129,88 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({
 
   const renderScreen = () => {
     switch (currentRoute) {
-      case 'Chat':
+      case ROUTES.chat:
         if (selectedContact) {
           return (
             <ChatScreen
               contact={selectedContact}
               userEmail={userEmail}
-              onBack={() => (canGoBack ? goBack() : replace('Home'))}
+              onBack={() => (canGoBack ? goBack() : replace(ROUTES.home))}
             />
           );
         }
       // falls through to Home if no contact is selected
-      case 'Home':
+      case ROUTES.home:
         return (
           <HomeScreen
             userEmail={userEmail}
             onSelectContact={contact => {
               setSelectedContact(contact);
-              navigate('Chat');
+              navigate(ROUTES.chat);
             }}
             onLogout={() => {
               setUserEmail('');
               setSelectedContact(null);
-              resetTo('Login');
+              resetTo(ROUTES.login);
             }}
           />
         );
-      case 'Register':
+      case ROUTES.register:
         return (
           <RegisterScreen
             onRegisterSuccess={({ email }) => {
               setUserEmail(email);
-              resetTo('Home');
+              resetTo(ROUTES.home);
             }}
             onNavigateToLogin={() =>
-              canGoBack ? goBack() : replace('Login')
+              canGoBack ? goBack() : replace(ROUTES.login)
             }
           />
         );
-      case 'ForgotPassword':
+      case ROUTES.forgotPassword:
         return (
           <ForgotPasswordScreen
             initialEmail={forgotPasswordEmail}
-            onResetSuccess={() => resetTo('Login')}
+            onResetSuccess={() => resetTo(ROUTES.login)}
             onNavigateToLogin={() =>
-              canGoBack ? goBack() : replace('Login')
+              canGoBack ? goBack() : replace(ROUTES.login)
             }
           />
         );
-      case 'Profile':
+      case ROUTES.profile: {
+        const displayName =
+          selectedContact?.name ||
+          userEmail.split('@')[0] ||
+          STRINGS.common.defaultUserName;
+        const displayInitials =
+          selectedContact?.initials ||
+          displayName.slice(0, 2).toUpperCase() ||
+          STRINGS.common.defaultUserInitial;
         return (
           <ProfileScreen
-            onBack={() => (canGoBack ? goBack() : replace('Home'))}
+            userName={displayName}
+            userEmail={selectedContact?.email || userEmail}
+            userPhone={selectedContact?.phone || ''}
+            userInitials={displayInitials}
+            userStatus={selectedContact?.status || STRINGS.common.statusOnline}
+            userImage={selectedContact?.image ?? null}
+            onBack={() => (canGoBack ? goBack() : replace(ROUTES.home))}
+            onSave={() => (canGoBack ? goBack() : replace(ROUTES.home))}
           />
         );
-      case 'Login':
+      }
+      case ROUTES.login:
       default:
         return (
           <LoginScreen
             onLoginSuccess={({ email }: { email: string }) => {
               setUserEmail(email);
-              resetTo('Home');
+              resetTo(ROUTES.home);
             }}
-            onNavigateToSignUp={() => navigate('Register')}
+            onNavigateToSignUp={() => navigate(ROUTES.register)}
             onForgotPassword={(email: string) => {
               setForgotPasswordEmail(email);
-              navigate('ForgotPassword');
+              navigate(ROUTES.forgotPassword);
             }}
           />
         );

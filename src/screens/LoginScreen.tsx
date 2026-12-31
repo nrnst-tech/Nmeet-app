@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
+  Image,
   TextInput,
   TouchableOpacity,
   StatusBar,
@@ -14,21 +15,28 @@ import {
 } from 'react-native';
 
 import LinearGradient from 'react-native-linear-gradient';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import styles from '../styles/LoginStyles';
 import { COLORS } from '../utills/color/color';
 import CommonBackground from '../customComponents/ScreenWrapper';
 import { storage, STORAGE_KEYS } from '../utills/storage';
+import { STRINGS } from '../utills/common/strings';
+
+const GOOGLE_ICON = require('../assets/images/google.png');
 
 export interface LoginScreenProps {
   onLoginSuccess?: (payload: { email: string }) => void;
   onNavigateToSignUp?: () => void;
   onForgotPassword?: (email: string) => void;
+  onGoogleSignIn?: () => void;
 }
 
-const LoginScreen = ({ onLoginSuccess,
+const LoginScreen = ({
+  onLoginSuccess,
   onNavigateToSignUp,
-  onForgotPassword }: any) => {
+  onForgotPassword,
+  onGoogleSignIn,
+}: LoginScreenProps) => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -38,6 +46,7 @@ const LoginScreen = ({ onLoginSuccess,
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const validateAndSubmit = async () => {
     const trimmedEmail = email.trim().toLowerCase();
@@ -45,18 +54,18 @@ const LoginScreen = ({ onLoginSuccess,
     let hasError = false;
 
     if (!trimmedEmail) {
-      setEmailError('Email address is required.');
+      setEmailError(STRINGS.validation.emailRequired);
       hasError = true;
     } else if (!emailRegex.test(trimmedEmail)) {
-      setEmailError('Please enter a valid email address.');
+      setEmailError(STRINGS.validation.emailInvalid);
       hasError = true;
     }
 
     if (!password) {
-      setPasswordError('Password is required.');
+      setPasswordError(STRINGS.validation.passwordRequired);
       hasError = true;
     } else if (password.length < 6) {
-      setPasswordError('Password must be at least 6 characters.');
+      setPasswordError(STRINGS.validation.passwordMinLength);
       hasError = true;
     }
 
@@ -78,7 +87,10 @@ const LoginScreen = ({ onLoginSuccess,
       if (onLoginSuccess) {
         onLoginSuccess({ email: trimmedEmail });
       } else {
-        Alert.alert('Welcome to NMeet', `Signed in as ${trimmedEmail}`);
+        Alert.alert(
+          STRINGS.login.welcomeTitle,
+          STRINGS.login.signedInAs(trimmedEmail),
+        );
       }
     }, 600);
   };
@@ -102,10 +114,10 @@ const LoginScreen = ({ onLoginSuccess,
       onForgotPassword(email.trim());
     } else {
       Alert.alert(
-        'Reset Password',
+        STRINGS.login.resetPasswordTitle,
         email.trim()
-          ? `Password reset instructions will be sent to ${email.trim()}.`
-          : 'Enter your email address first to receive a password reset link.',
+          ? STRINGS.login.resetPasswordWithEmail(email.trim())
+          : STRINGS.login.resetPasswordNoEmail,
       );
     }
   };
@@ -114,8 +126,32 @@ const LoginScreen = ({ onLoginSuccess,
     if (onNavigateToSignUp) {
       onNavigateToSignUp();
     } else {
-      Alert.alert('Create Account', 'Navigate to Sign Up screen.');
+      Alert.alert(
+        STRINGS.login.createAccountAlertTitle,
+        STRINGS.login.createAccountAlertMessage,
+      );
     }
+  };
+
+  const handleGoogleSignIn = () => {
+    if (onGoogleSignIn) {
+      onGoogleSignIn();
+      return;
+    }
+    setGoogleLoading(true);
+    setTimeout(() => {
+      setGoogleLoading(false);
+      const googleEmail =
+        email.trim().toLowerCase() || STRINGS.login.defaultGoogleEmail;
+      if (onLoginSuccess) {
+        onLoginSuccess({ email: googleEmail });
+      } else {
+        Alert.alert(
+          STRINGS.login.welcomeTitle,
+          STRINGS.login.signedInWithGoogleAs(googleEmail),
+        );
+      }
+    }, 600);
   };
 
   return (
@@ -145,10 +181,8 @@ const LoginScreen = ({ onLoginSuccess,
                 </View>
                 <View style={styles.onlineBadge} />
               </View>
-              <Text style={styles.appName}>Login to NMeet</Text>
-              <Text style={styles.tagline}>
-                Fast, private messaging & instant meetings
-              </Text>
+              <Text style={styles.appName}>{STRINGS.login.title}</Text>
+              <Text style={styles.tagline}>{STRINGS.common.tagline}</Text>
             </View>
 
             {/* Login Card */}
@@ -158,7 +192,7 @@ const LoginScreen = ({ onLoginSuccess,
 
               <View style={styles.card}>
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Email Address</Text>
+                  <Text style={styles.label}>{STRINGS.login.emailLabel}</Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -167,7 +201,7 @@ const LoginScreen = ({ onLoginSuccess,
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="you@example.com"
+                      placeholder={STRINGS.login.emailPlaceholder}
                       placeholderTextColor={COLORS.white}
                       keyboardType="email-address"
                       autoCapitalize="none"
@@ -191,7 +225,7 @@ const LoginScreen = ({ onLoginSuccess,
                 </View>
 
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Password</Text>
+                  <Text style={styles.label}>{STRINGS.login.passwordLabel}</Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -200,7 +234,7 @@ const LoginScreen = ({ onLoginSuccess,
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Enter your password"
+                      placeholder={STRINGS.login.passwordPlaceholder}
                       placeholderTextColor={COLORS.white}
                       secureTextEntry={!showPassword}
                       autoCapitalize="none"
@@ -222,7 +256,9 @@ const LoginScreen = ({ onLoginSuccess,
                       onPress={() => setShowPassword(prev => !prev)}
                       disabled={loading}>
                       <Text style={styles.togglePasswordText}>
-                        {showPassword ? 'Hide' : 'Show'}
+                        {showPassword
+                          ? STRINGS.common.hide
+                          : STRINGS.common.show}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -240,15 +276,23 @@ const LoginScreen = ({ onLoginSuccess,
                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                     accessibilityRole="checkbox">
                     <View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}>
-                      {rememberMe && <Text style={styles.checkmark}>✓</Text>}
+                      {rememberMe && (
+                        <Text style={styles.checkmark}>
+                          {STRINGS.common.checkmark}
+                        </Text>
+                      )}
                     </View>
-                    <Text style={styles.rememberText}>Remember me</Text>
+                    <Text style={styles.rememberText}>
+                      {STRINGS.login.rememberMe}
+                    </Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
                     onPress={handleForgotPassword}
                     disabled={loading}>
-                    <Text style={styles.forgotText}>Forgot Password?</Text>
+                    <Text style={styles.forgotText}>
+                      {STRINGS.login.forgotPassword}
+                    </Text>
                   </TouchableOpacity>
                 </View>
 
@@ -272,18 +316,62 @@ const LoginScreen = ({ onLoginSuccess,
                       <ActivityIndicator color={COLORS.white} />
                     ) : (
                       <Text style={styles.primaryButtonText}>
-                        Login
+                        {STRINGS.login.loginButton}
                       </Text>
                     )}
                   </TouchableOpacity>
                 </LinearGradient>
+                {/* Divider */}
+                <View style={styles.divider}>
+                  <View style={styles.line} />
+                  <Text style={styles.orText}>{STRINGS.common.or}</Text>
+                  <View style={styles.line} />
+                </View>
+
+                {/* Continue with Google */}
+                <LinearGradient
+                  colors={[...COLORS.primaryCtaGradient]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.primaryButtonGradient}
+                >
+                  <TouchableOpacity
+                    style={[
+                      styles.primaryButton,
+                      loading && styles.primaryButtonDisabled,
+                    ]}
+                    onPress={handleGoogleSignIn}
+                    disabled={loading}
+                    activeOpacity={0.85}
+                  >
+                    {googleLoading ? (
+                      <ActivityIndicator color={COLORS.white} />
+                    ) : (
+                      <View style={styles.googleButtonContent}>
+                        <Image
+                          source={GOOGLE_ICON}
+                          style={styles.googleIcon}
+                          resizeMode="contain"
+                        />
+                        <Text style={styles.ssoText}>
+                          {STRINGS.login.continueWithGoogle}
+                        </Text>
+                      </View>
+                    )}
+                  </TouchableOpacity>
+                </LinearGradient>
+
                 <View style={styles.registerRow}>
-                  <Text style={styles.registerPromptText}>New to NMeet?</Text>
+                  <Text style={styles.registerPromptText}>
+                    {STRINGS.login.newToApp}
+                  </Text>
                   <TouchableOpacity
                     onPress={handleSignUpPress}
                     disabled={loading}
                     activeOpacity={0.7}>
-                    <Text style={styles.registerLinkText}>Create an account</Text>
+                    <Text style={styles.registerLinkText}>
+                      {STRINGS.login.createAccountLink}
+                    </Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -293,7 +381,7 @@ const LoginScreen = ({ onLoginSuccess,
           {/* Footer */}
           <View style={styles.footer}>
             <Text style={styles.encryptionNote}>
-              @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
+              {STRINGS.common.copyright}
             </Text>
           </View>
         </ScrollView>

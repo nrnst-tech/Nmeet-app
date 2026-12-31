@@ -3,6 +3,7 @@ import { Animated, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CommonBackground from '../customComponents/ScreenWrapper';
 import styles from '../styles/SplashStyles';
+import { STRINGS } from '../utills/common/strings';
 
 export interface SplashScreenProps {
   onFinish: () => void;
@@ -63,17 +64,13 @@ const SplashScreen: React.FC<SplashScreenProps> = ({
             <View style={styles.onlineBadge} />
           </View>
 
-          <Text style={styles.appName}>NMeet</Text>
-          <Text style={styles.tagline}>
-            Fast, private messaging & instant meetings
-          </Text>
+          <Text style={styles.appName}>{STRINGS.common.appName}</Text>
+          <Text style={styles.tagline}>{STRINGS.common.tagline}</Text>
         </Animated.View>
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.footerText}>
-          @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
-        </Text>
+        <Text style={styles.footerText}>{STRINGS.common.copyright}</Text>
       </View>
     </SafeAreaView>
   );

@@ -95,10 +95,10 @@ android {
             keyPassword 'android'
         }
         release {
-           storeFile file('NMeet-release-key.keystore')
-           storePassword 'Avi@8100'
-           keyAlias 'my-key-alias'
-           keyPassword 'Avi@8100'
+            storeFile file('nmeet-release.keystore')
+            storePassword 'NMeet@2026'
+            keyAlias 'nmeet-key-alias'
+            keyPassword 'NMeet@2026'
         }
        
     }

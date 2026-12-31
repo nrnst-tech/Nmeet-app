@@ -18,6 +18,7 @@ import {
 import CommonHeader from '../common/CommonHeader';
 import createRegisterStyles from '../styles/RegisterStyles';
 import { COLORS } from '../utills/color/color';
+import { STRINGS } from '../utills/common/strings';
 import CommonBackground from '../customComponents/ScreenWrapper';
 import LinearGradient from 'react-native-linear-gradient';
 
@@ -77,42 +78,42 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
     let hasError = false;
 
     if (!trimmedName) {
-      setFullNameError('Full name is required.');
+      setFullNameError(STRINGS.validation.fullNameRequired);
       hasError = true;
     } else if (trimmedName.length < 2) {
-      setFullNameError('Please enter a valid full name.');
+      setFullNameError(STRINGS.validation.fullNameInvalid);
       hasError = true;
     }
 
     if (!cleanedPhone) {
-      setPhoneError('Phone number is required.');
+      setPhoneError(STRINGS.validation.phoneRequired);
       hasError = true;
     } else if (cleanedPhone.length < 7 || cleanedPhone.length > 15) {
-      setPhoneError('Enter a valid phone number.');
+      setPhoneError(STRINGS.validation.phoneInvalid);
       hasError = true;
     }
 
     if (!trimmedEmail) {
-      setEmailError('Email address is required.');
+      setEmailError(STRINGS.validation.emailRequired);
       hasError = true;
     } else if (!emailRegex.test(trimmedEmail)) {
-      setEmailError('Please enter a valid email address.');
+      setEmailError(STRINGS.validation.emailInvalid);
       hasError = true;
     }
 
     if (!password) {
-      setPasswordError('Password is required.');
+      setPasswordError(STRINGS.validation.passwordRequired);
       hasError = true;
     } else if (password.length < 6) {
-      setPasswordError('Password must be at least 6 characters.');
+      setPasswordError(STRINGS.validation.passwordMinLength);
       hasError = true;
     }
 
     if (!confirmPassword) {
-      setConfirmPasswordError('Please confirm your password.');
+      setConfirmPasswordError(STRINGS.validation.confirmPasswordRequired);
       hasError = true;
     } else if (confirmPassword !== password) {
-      setConfirmPasswordError('Passwords do not match.');
+      setConfirmPasswordError(STRINGS.validation.passwordsMismatch);
       hasError = true;
     }
 
@@ -132,8 +133,8 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
         });
       } else {
         Alert.alert(
-          'Account Created',
-          `Welcome to NMeet, ${trimmedName}! Your account has been created.`,
+          STRINGS.register.accountCreatedTitle,
+          STRINGS.register.accountCreatedMessage(trimmedName),
         );
       }
     }, 600);
@@ -165,10 +166,8 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                 </View>
                 <View style={styles.onlineBadge} />
               </View>
-              <Text style={styles.appName}>Create Account</Text>
-              <Text style={styles.tagline}>
-                Join NMeet for fast, private messaging & instant meetings
-              </Text>
+              <Text style={styles.appName}>{STRINGS.register.title}</Text>
+              <Text style={styles.tagline}>{STRINGS.register.tagline}</Text>
             </View>
 
             {/* Registration Card */}
@@ -179,7 +178,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
               <View style={styles.card}>
                 {/* Full Name */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Full Name</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.register.fullNameLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -188,7 +189,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Enter your full name"
+                      placeholder={STRINGS.register.fullNamePlaceholder}
                       placeholderTextColor={COLORS.white}
                       autoCapitalize="words"
                       value={fullName}
@@ -211,7 +212,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
                 {/* Phone Number */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Phone Number</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.register.phoneLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -227,7 +230,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                     </TouchableOpacity>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Enter your phone number"
+                      placeholder={STRINGS.register.phonePlaceholder}
                       placeholderTextColor={COLORS.white}
                       keyboardType="phone-pad"
                       value={phone}
@@ -251,7 +254,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
                 {/* Email Address */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Email Address</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.register.emailLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -260,7 +265,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="you@example.com"
+                      placeholder={STRINGS.register.emailPlaceholder}
                       placeholderTextColor={COLORS.white}
                       keyboardType="email-address"
                       autoCapitalize="none"
@@ -285,7 +290,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
                 {/* Password */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Password</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.register.passwordLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -294,7 +301,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Create a password"
+                      placeholder={STRINGS.register.passwordPlaceholder}
                       placeholderTextColor={COLORS.white}
                       secureTextEntry={!showPassword}
                       autoCapitalize="none"
@@ -315,7 +322,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                       onPress={() => setShowPassword(prev => !prev)}
                       disabled={loading}>
                       <Text style={styles.togglePasswordText}>
-                        {showPassword ? 'Hide' : 'Show'}
+                        {showPassword
+                          ? STRINGS.common.hide
+                          : STRINGS.common.show}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -326,7 +335,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
                 {/* Confirm Password */}
                 <View style={styles.fieldGroup}>
-                  <Text style={styles.label}>Confirm Password</Text>
+                  <Text style={styles.label}>
+                    {STRINGS.register.confirmPasswordLabel}
+                  </Text>
                   <View
                     style={[
                       styles.inputRow,
@@ -336,7 +347,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                     ]}>
                     <TextInput
                       style={styles.textInput}
-                      placeholder="Re-enter your password"
+                      placeholder={STRINGS.register.confirmPasswordPlaceholder}
                       placeholderTextColor={COLORS.white}
                       secureTextEntry={!showConfirmPassword}
                       autoCapitalize="none"
@@ -358,7 +369,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                       onPress={() => setShowConfirmPassword(prev => !prev)}
                       disabled={loading}>
                       <Text style={styles.togglePasswordText}>
-                        {showConfirmPassword ? 'Hide' : 'Show'}
+                        {showConfirmPassword
+                          ? STRINGS.common.hide
+                          : STRINGS.common.show}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -384,20 +397,24 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
                     {loading ? (
                       <ActivityIndicator color={COLORS.white} />
                     ) : (
-                      <Text style={styles.primaryButtonText}>Create Account</Text>
+                      <Text style={styles.primaryButtonText}>
+                        {STRINGS.register.submitButton}
+                      </Text>
                     )}
                   </TouchableOpacity>
                 </LinearGradient>
 
                 <View style={styles.registerRow}>
                   <Text style={styles.registerPromptText}>
-                    Already have an account?
+                    {STRINGS.register.alreadyHaveAccount}
                   </Text>
                   <TouchableOpacity
                     onPress={onNavigateToLogin}
                     disabled={loading}
                     activeOpacity={0.7}>
-                    <Text style={styles.registerLinkText}>Sign In</Text>
+                    <Text style={styles.registerLinkText}>
+                      {STRINGS.register.signInLink}
+                    </Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -407,7 +424,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({
           {/* Footer */}
           <View style={styles.footer}>
             <Text style={styles.encryptionNote}>
-              @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
+              {STRINGS.common.copyright}
             </Text>
           </View>
         </ScrollView>

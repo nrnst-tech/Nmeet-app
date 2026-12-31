@@ -14,7 +14,8 @@ import { MediaStream, RTCView } from 'react-native-webrtc';
 import CommonBackground from '../customComponents/ScreenWrapper';
 import { createChatStyles } from '../styles/ChatStyles';
 import { COLORS } from './color/color';
-import { ms } from './measurements.design';
+import { ms, ws } from './measurements.design';
+import { STRINGS } from './common/strings';
 import { CallType } from './webrtc';
 
 export type ChatModalStyles = ReturnType<typeof createChatStyles>;
@@ -31,6 +32,7 @@ export interface AttachmentPickerModalProps {
   visible: boolean;
   styles: ChatModalStyles;
   onClose: () => void;
+  onDismiss?: () => void;
   onPickPhoto: () => void;
   onPickVideo: () => void;
   onPickDocument: () => void;
@@ -40,6 +42,7 @@ export const AttachmentPickerModal: React.FC<AttachmentPickerModalProps> = ({
   visible,
   styles,
   onClose,
+  onDismiss,
   onPickPhoto,
   onPickVideo,
   onPickDocument,
@@ -48,12 +51,15 @@ export const AttachmentPickerModal: React.FC<AttachmentPickerModalProps> = ({
     visible={visible}
     transparent
     animationType="slide"
-    onRequestClose={onClose}>
+    onRequestClose={onClose}
+    onDismiss={onDismiss}>
     <Pressable style={styles.modalBackdrop} onPress={onClose}>
-      <Pressable style={styles.pickerSheetWrapper} onPress={() => {}}>
+      <Pressable style={styles.pickerSheetWrapper} onPress={() => { }}>
         <CommonBackground />
         <View style={styles.pickerSheet}>
-          <Text style={styles.pickerTitle}>Share Attachment</Text>
+          <Text style={styles.pickerTitle}>
+            {STRINGS.chat.shareAttachmentTitle}
+          </Text>
           <View style={styles.pickerOptionRow}>
             <TouchableOpacity
               style={styles.pickerOption}
@@ -66,7 +72,9 @@ export const AttachmentPickerModal: React.FC<AttachmentPickerModalProps> = ({
                   color={COLORS.customOrange}
                 />
               </View>
-              <Text style={styles.pickerOptionLabel}>Image</Text>
+              <Text style={styles.pickerOptionLabel}>
+                {STRINGS.chat.attachmentImage}
+              </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -80,13 +88,15 @@ export const AttachmentPickerModal: React.FC<AttachmentPickerModalProps> = ({
                   color={COLORS.customOrange}
                 />
               </View>
-              <Text style={styles.pickerOptionLabel}>Video</Text>
+              <Text style={styles.pickerOptionLabel}>
+                {STRINGS.chat.attachmentVideo}
+              </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.pickerOption}
               onPress={onPickDocument}
-              activeOpacity={0.8}>
+              activeOpacity={ws(0.85)}>
               <View style={styles.pickerOptionBadge}>
                 <Ionicons
                   name="document-text-outline"
@@ -94,7 +104,9 @@ export const AttachmentPickerModal: React.FC<AttachmentPickerModalProps> = ({
                   color={COLORS.customOrange}
                 />
               </View>
-              <Text style={styles.pickerOptionLabel}>Document</Text>
+              <Text style={styles.pickerOptionLabel}>
+                {STRINGS.chat.attachmentDocument}
+              </Text>
             </TouchableOpacity>
           </View>
 
@@ -107,7 +119,9 @@ export const AttachmentPickerModal: React.FC<AttachmentPickerModalProps> = ({
               style={styles.pickerCancelBtn}
               onPress={onClose}
               activeOpacity={0.85}>
-              <Text style={styles.pickerCancelText}>Cancel</Text>
+              <Text style={styles.pickerCancelText}>
+                {STRINGS.common.cancel}
+              </Text>
             </TouchableOpacity>
           </LinearGradient>
         </View>
@@ -141,11 +155,13 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
     animationType="fade"
     onRequestClose={onClose}>
     <Pressable style={styles.previewBackdrop} onPress={onClose}>
-      <Pressable style={styles.previewCardWrapper} onPress={() => {}}>
+      <Pressable style={styles.previewCardWrapper} onPress={() => { }}>
         <CommonBackground />
         <View style={styles.previewCard}>
           <View style={styles.previewHeader}>
-            <Text style={styles.previewTitle}>Send Attachment</Text>
+            <Text style={styles.previewTitle}>
+              {STRINGS.chat.sendAttachmentTitle}
+            </Text>
             <TouchableOpacity
               style={styles.previewCloseBtn}
               onPress={onClose}
@@ -159,11 +175,13 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
           </View>
 
           {attachment?.type === 'image' ? (
-            <Image
-              source={{ uri: attachment.uri }}
-              style={styles.previewImage}
-              resizeMode="contain"
-            />
+            <View style={styles.viewerImageContainer}>
+              <Image
+                source={{ uri: attachment.uri }}
+                style={styles.viewerImage}
+                resizeMode="center"
+              />
+            </View>
           ) : (
             <View style={styles.previewFileBox}>
               <LinearGradient
@@ -194,39 +212,141 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
 
           <TextInput
             style={styles.previewCaptionInput}
-            placeholder="Add a caption (optional)..."
+            placeholder={STRINGS.chat.captionPlaceholder}
             placeholderTextColor={COLORS.placeholder}
             value={caption}
             onChangeText={onChangeCaption}
           />
 
           <View style={styles.previewActions}>
-            <LinearGradient
-              colors={[...COLORS.warmGradient]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.previewCancelGradient}>
-              <TouchableOpacity
-                style={styles.previewCancelButton}
-                onPress={onClose}
-                activeOpacity={0.85}>
-                <Text style={styles.previewCancelButtonText}>Cancel</Text>
-              </TouchableOpacity>
-            </LinearGradient>
 
             <LinearGradient
-              colors={[...COLORS.warmGradient]}
+              colors={[...COLORS.primaryCtaGradient]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
-              style={styles.previewSendGradient}>
+              style={styles.primaryButtonGradient}
+            >
               <TouchableOpacity
-                style={styles.previewSendButton}
+                style={[
+                  styles.primaryButton,
+                  styles.primaryButtonDisabled,
+                ]}
                 onPress={onSend}
-                activeOpacity={0.85}>
-                <Text style={styles.previewSendButtonText}>Send</Text>
+                activeOpacity={ws(0.85)}
+              >
+                <Text style={styles.previewSendButtonText}>
+                  {STRINGS.common.send}
+                </Text>
               </TouchableOpacity>
             </LinearGradient>
           </View>
+        </View>
+      </Pressable>
+    </Pressable>
+  </Modal>
+);
+
+export interface AttachmentViewerModalProps {
+  attachment: ChatModalAttachment | null;
+  formatFileSize: (bytes?: number) => string;
+  styles: ChatModalStyles;
+  onClose: () => void;
+  onDismiss?: () => void;
+  onDownload: (attachment: ChatModalAttachment) => void;
+}
+
+export const AttachmentViewerModal: React.FC<AttachmentViewerModalProps> = ({
+  attachment,
+  formatFileSize,
+  styles,
+  onClose,
+  onDismiss,
+  onDownload,
+}) => (
+  <Modal
+    visible={!!attachment}
+    transparent
+    animationType="fade"
+    onRequestClose={onClose}
+    onDismiss={onDismiss}>
+    <Pressable style={styles.previewBackdrop} onPress={onClose}>
+      <Pressable style={styles.previewCardWrapper} onPress={() => { }}>
+        <CommonBackground />
+        <View style={styles.previewCard}>
+          <View style={styles.previewHeader}>
+            <Text style={styles.viewerTitle} numberOfLines={1}>
+              {attachment?.name}
+            </Text>
+            <TouchableOpacity
+              style={styles.previewCloseBtn}
+              onPress={onClose}
+              activeOpacity={0.75}>
+              <Ionicons
+                name="close"
+                size={ms(20)}
+                color={COLORS.customOrange}
+              />
+            </TouchableOpacity>
+          </View>
+
+          {attachment?.type === 'image' ? (
+            <View style={styles.viewerImageContainer}>
+              <Image
+                source={{ uri: attachment.uri }}
+                style={styles.viewerImage}
+                resizeMode="center"
+              />
+            </View>
+          ) : (
+            <View style={styles.previewFileBox}>
+              <LinearGradient
+                colors={[...COLORS.warmGradient]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.previewFileBadge}>
+                <Ionicons
+                  name={
+                    attachment?.type === 'video'
+                      ? 'videocam-outline'
+                      : 'document-text-outline'
+                  }
+                  size={ms(28)}
+                  color={COLORS.onGradient}
+                />
+              </LinearGradient>
+              <Text style={styles.previewFileName} numberOfLines={2}>
+                {attachment?.name}
+              </Text>
+              <Text style={styles.previewFileMeta}>
+                {attachment?.type === 'video'
+                  ? STRINGS.chat.attachmentVideo
+                  : STRINGS.chat.attachmentDocument}
+                {attachment?.size
+                  ? ` • ${formatFileSize(attachment.size)}`
+                  : ''}
+              </Text>
+            </View>
+          )}
+
+          <LinearGradient
+            colors={[...COLORS.primaryCtaGradient]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.viewerDownloadGradient}>
+            <TouchableOpacity
+              style={styles.viewerDownloadButton}
+              onPress={() => attachment && onDownload(attachment)}
+              activeOpacity={0.85}>
+              <Ionicons
+                name="download-outline"
+                size={ms(19)}
+                color={COLORS.white}
+              />
+              <Text style={styles.viewerDownloadText}>
+                {STRINGS.chat.downloadButton}
+              </Text>
+            </TouchableOpacity>
+          </LinearGradient>
         </View>
       </Pressable>
     </Pressable>

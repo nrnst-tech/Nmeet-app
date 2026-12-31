@@ -105,5 +105,9 @@ export const COLORS = {
   bubbleLeftBg: 'rgba(255,255,255,0.18)',
   bubbleRightBg: 'rgba(229,216,206,0.28)',
   dayPillBg: 'rgba(0,0,0,0.45)',
+  googleBlue: '#4285F4',
+  googleGreen: '#34A853',
+  googleYellow: '#FBBC05',
+  googleRed: '#EA4335',
 
 } as const;

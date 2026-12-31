@@ -1,5 +1,12 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { Keyboard, LogBox, StatusBar, TouchableOpacity, View } from 'react-native';
+import {
+  Keyboard,
+  LogBox,
+  Platform,
+  StatusBar,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {
   Bubble,
   BubbleProps,
@@ -21,6 +28,7 @@ import { createChatStyles } from '../styles/ChatStyles';
 import {
   AttachmentPickerModal,
   AttachmentPreviewModal,
+  AttachmentViewerModal,
   CallModal,
 } from '../utills/ChatModals';
 import {
@@ -31,6 +39,7 @@ import {
   ChatBubbleAttachment,
   ChatHeader,
   ChatMessage,
+  downloadAttachmentToFileManager,
   EMOJI_REGEX,
   formatFileSize,
   pickDocumentAttachment,
@@ -38,6 +47,7 @@ import {
 } from '../utills/chatHelpers';
 import { COLORS } from '../utills/color/color';
 import { ms } from '../utills/measurements.design';
+import { STRINGS } from '../utills/common/strings';
 import { useWebRTCCall } from '../utills/useWebRTCCall';
 import { Contact } from './HomeScreen';
 
@@ -72,8 +82,12 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
   const [pickerVisible, setPickerVisible] = useState(false);
   const [pendingAttachment, setPendingAttachment] =
     useState<ChatAttachment | null>(null);
+  const [viewingAttachment, setViewingAttachment] =
+    useState<ChatAttachment | null>(null);
   const [caption, setCaption] = useState('');
   const closeEmojiRef = useRef<(() => void) | null>(null);
+  const pendingPickerActionRef = useRef<(() => Promise<void>) | null>(null);
+  const pendingDownloadRef = useRef<ChatAttachment | null>(null);
 
   const hideEmojiKeyboard = useCallback(() => {
     closeEmojiRef.current?.();
@@ -104,7 +118,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
   );
 
   const chatUser = useMemo(
-    () => ({ _id: 1, name: userEmail || 'You' }),
+    () => ({ _id: 1, name: userEmail || STRINGS.common.you }),
     [userEmail],
   );
 
@@ -123,23 +137,46 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
     Keyboard.dismiss();
   }, []);
 
-  const handlePickMedia = useCallback(async (mediaType: 'photo' | 'video') => {
-    setPickerVisible(false);
-    const picked = await pickMediaAttachment(mediaType);
-    if (picked) {
-      setPendingAttachment(picked);
-      setCaption('');
+  const runAfterPickerClose = useCallback((action: () => Promise<void>) => {
+    if (Platform.OS === 'ios') {
+      pendingPickerActionRef.current = action;
+      setPickerVisible(false);
+    } else {
+      setPickerVisible(false);
+      setTimeout(() => {
+        action();
+      }, 250);
     }
   }, []);
 
-  const handlePickDocument = useCallback(async () => {
-    setPickerVisible(false);
-    const picked = await pickDocumentAttachment();
-    if (picked) {
-      setPendingAttachment(picked);
-      setCaption('');
-    }
+  const handlePickerDismiss = useCallback(() => {
+    const action = pendingPickerActionRef.current;
+    pendingPickerActionRef.current = null;
+    action?.();
   }, []);
+
+  const handlePickMedia = useCallback(
+    (mediaType: 'photo' | 'video') => {
+      runAfterPickerClose(async () => {
+        const picked = await pickMediaAttachment(mediaType);
+        if (picked) {
+          setPendingAttachment(picked);
+          setCaption('');
+        }
+      });
+    },
+    [runAfterPickerClose],
+  );
+
+  const handlePickDocument = useCallback(() => {
+    runAfterPickerClose(async () => {
+      const picked = await pickDocumentAttachment();
+      if (picked) {
+        setPendingAttachment(picked);
+        setCaption('');
+      }
+    });
+  }, [runAfterPickerClose]);
 
   const handleSendAttachment = useCallback(() => {
     if (!pendingAttachment) {
@@ -158,11 +195,35 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
     setCaption('');
   }, [caption, chatUser, pendingAttachment]);
 
+  const handleDownloadAttachment = useCallback((attachment: ChatAttachment) => {
+    if (Platform.OS === 'ios') {
+      pendingDownloadRef.current = attachment;
+      setViewingAttachment(null);
+    } else {
+      setViewingAttachment(null);
+      setTimeout(() => {
+        downloadAttachmentToFileManager(attachment);
+      }, 250);
+    }
+  }, []);
+
+  const handleViewerDismiss = useCallback(() => {
+    const attachment = pendingDownloadRef.current;
+    pendingDownloadRef.current = null;
+    if (attachment) {
+      downloadAttachmentToFileManager(attachment);
+    }
+  }, []);
+
   const renderCustomView = useCallback(
     (props: BubbleProps<ChatMessage>) => {
       const attachment = props.currentMessage?.attachment;
       return attachment ? (
-        <ChatBubbleAttachment attachment={attachment} styles={styles} />
+        <ChatBubbleAttachment
+          attachment={attachment}
+          styles={styles}
+          onPress={setViewingAttachment}
+        />
       ) : null;
     },
     [styles],
@@ -207,7 +268,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         style={styles.plusButton}
         onPress={() => setPickerVisible(true)}
         activeOpacity={0.75}>
-        <Ionicons name="add" size={ms(22)} color={COLORS.customOrange} />
+        <Ionicons name="add" size={ms(22)} color={COLORS.customColorFirst} />
       </TouchableOpacity>
     ),
     [styles.plusButton],
@@ -249,7 +310,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
             props.textInputProps?.onChangeText?.(text);
           },
           style: styles.composerTextInput,
-          placeholder: 'Type a message...',
+          placeholder: STRINGS.chat.composerPlaceholder,
           placeholderTextColor: COLORS.gray,
           selectionColor: COLORS.black,
           cursorColor: COLORS.black,
@@ -317,6 +378,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         visible={pickerVisible}
         styles={styles}
         onClose={() => setPickerVisible(false)}
+        onDismiss={handlePickerDismiss}
         onPickPhoto={() => handlePickMedia('photo')}
         onPickVideo={() => handlePickMedia('video')}
         onPickDocument={handlePickDocument}
@@ -330,6 +392,15 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         styles={styles}
         onClose={() => setPendingAttachment(null)}
         onSend={handleSendAttachment}
+      />
+
+      <AttachmentViewerModal
+        attachment={viewingAttachment}
+        formatFileSize={formatFileSize}
+        styles={styles}
+        onClose={() => setViewingAttachment(null)}
+        onDismiss={handleViewerDismiss}
+        onDownload={handleDownloadAttachment}
       />
 
       <CallModal

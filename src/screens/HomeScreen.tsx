@@ -23,6 +23,7 @@ import ProfileScreen from './ProfileScreen';
 import { ms, ws } from '../utills/measurements.design';
 import { createHomeStyles, HOME_GRADIENT } from '../styles/HomeStyles';
 import { COLORS } from '../utills/color/color';
+import { STRINGS } from '../utills/common/strings';
 
 export interface Contact {
   id: string;
@@ -242,10 +243,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
 
           <View style={styles.headerTitleBlock}>
             <Text style={styles.headerTitle} numberOfLines={1}>
-              NMeet
+              {STRINGS.common.appName}
             </Text>
             <Text style={styles.headerSubtitle} numberOfLines={1}>
-              {userEmail || 'Contacts'}
+              {userEmail || STRINGS.home.contactsSubtitle}
             </Text>
           </View>
         </View>
@@ -282,7 +283,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
 
             <TextInput
               style={styles.searchInput}
-              placeholder="Search by name or number..."
+              placeholder={STRINGS.home.searchPlaceholder}
               placeholderTextColor="rgba(255,255,255,0.65)"
               value={search}
               onChangeText={setSearch}
@@ -308,7 +309,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
 
           {/* Contact Count */}
           <Text style={styles.sectionLabel}>
-            Contacts ({filteredContacts.length})
+            {STRINGS.home.contactsCount(filteredContacts.length)}
           </Text>
 
           {/* Contacts List */}
@@ -382,7 +383,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
                   color="rgba(255,255,255,0.55)"
                 />
 
-                <Text style={styles.emptyStateText}>No contacts found</Text>
+                <Text style={styles.emptyStateText}>
+                  {STRINGS.home.noContactsFound}
+                </Text>
               </View>
             }
           />
@@ -391,9 +394,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Footer (matching LoginScreen) */}
       <View style={styles.footer}>
-        <Text style={styles.encryptionNote}>
-          @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
-        </Text>
+        <Text style={styles.encryptionNote}>{STRINGS.common.copyright}</Text>
       </View>
 
       {/* Logout Confirmation Modal */}
@@ -416,10 +417,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
                 />
               </View>
 
-              <Text style={styles.alertTitle}>Log Out</Text>
+              <Text style={styles.alertTitle}>{STRINGS.home.logoutTitle}</Text>
 
               <Text style={styles.alertMessage}>
-                Are you sure you want to log out of your NMeet account?
+                {STRINGS.home.logoutMessage}
               </Text>
 
               <View style={styles.alertActions}>
@@ -427,7 +428,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
                   style={styles.alertCancelButton}
                   onPress={() => setLogoutModalVisible(false)}
                   activeOpacity={0.75}>
-                  <Text style={styles.alertCancelText}>Cancel</Text>
+                  <Text style={styles.alertCancelText}>
+                    {STRINGS.common.cancel}
+                  </Text>
                 </TouchableOpacity>
                 <LinearGradient
                   colors={[...COLORS.primaryCtaGradient]}
@@ -438,8 +441,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
                     style={styles.alertConfirmButton}
                     onPress={handleConfirmLogout}
                     activeOpacity={0.85}>
-
-                    <Text style={styles.alertConfirmText}>Log Out</Text>
+                    <Text style={styles.alertConfirmText}>
+                      {STRINGS.home.logoutConfirm}
+                    </Text>
                   </TouchableOpacity>
                 </LinearGradient>
               </View>

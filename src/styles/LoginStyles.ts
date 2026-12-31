@@ -189,20 +189,20 @@ const styles = StyleSheet.create({
   divider: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: ws(25),
+    marginVertical: hs(18),
     gap: ws(12),
   },
 
   line: {
     flex: ws(1),
-    height: ws(1),
+    height: 1,
     backgroundColor: COLORS.primaryButtonBorder,
   },
 
   orText: {
-    fontSize: ms(10),
+    fontSize: ms(11),
+    fontFamily: FONTS.semiBold,
     color: COLORS.rememberText,
-    fontWeight: '500',
     letterSpacing: ws(0.5),
   },
 
@@ -210,20 +210,33 @@ const styles = StyleSheet.create({
 
   ssoButton: {
     height: hs(50),
-    borderRadius: ws(25),
-    borderWidth: ws(1),
+    borderRadius: ms(30),
+    borderWidth: 1,
     borderColor: COLORS.primaryButtonBorder,
     backgroundColor: COLORS.ssoText,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: ws(12),
+    gap: ws(10),
+  },
+
+  googleButtonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: ws(10),
+  },
+
+  googleIcon: {
+    width: ws(18),
+    height: ws(18),
   },
 
   ssoText: {
-    fontSize: ms(13),
-    fontWeight: '600',
+    fontSize: ms(14),
+    fontFamily: FONTS.bold,
     color: COLORS.white,
+    paddingHorizontal: ws(3)
   },
 
   // Footer
@@ -231,6 +244,10 @@ const styles = StyleSheet.create({
   footer: {
     alignItems: 'center',
     paddingTop: hs(35),
+  },
+  icon: {
+    width: hs(25),
+    height: hs(25)
   },
 
   footerSecurity: {
@@ -442,6 +459,7 @@ const styles = StyleSheet.create({
     borderRadius: ms(30),
     justifyContent: 'center',
     alignItems: 'center',
+    flexDirection: 'row',
     backgroundColor: COLORS.transparent,
   },
   primaryButtonDisabled: {
@@ -450,7 +468,7 @@ const styles = StyleSheet.create({
 
   primaryButtonText: {
     color: COLORS.white,
-    fontSize: ms(16),
+    fontSize: ms(15),
     fontFamily: FONTS.bold,
     letterSpacing: 0.3,
   },

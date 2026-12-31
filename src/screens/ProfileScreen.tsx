@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Alert,
   Image,
@@ -23,6 +23,7 @@ import {
 import CommonBackground from '../customComponents/ScreenWrapper';
 import { ms, ws } from '../utills/measurements.design';
 import { COLORS } from '../utills/color/color';
+import { STRINGS } from '../utills/common/strings';
 import ProfilePictureModal from '../utills/ProfilePictureModal';
 import ProfileStyles from '../styles/ProfileStyles';
 
@@ -44,16 +45,16 @@ export interface ProfileScreenProps {
 }
 
 const STATUS_OPTIONS = [
-  { label: 'Online', color: COLORS.statusOnline, icon: 'ellipse' },
-  { label: 'Busy', color: COLORS.statusBusy, icon: 'ellipse' },
-  { label: 'Away', color: COLORS.statusAway, icon: 'ellipse' },
-  { label: 'Do Not Disturb', color: COLORS.statusDnd, icon: 'ellipse' },
-  { label: 'Offline', color: COLORS.statusOffline, icon: 'ellipse' },
+  { label: STRINGS.common.statusOnline, color: COLORS.statusOnline, icon: 'ellipse' },
+  { label: STRINGS.common.statusBusy, color: COLORS.statusBusy, icon: 'ellipse' },
+  { label: STRINGS.common.statusAway, color: COLORS.statusAway, icon: 'ellipse' },
+  { label: STRINGS.common.statusDnd, color: COLORS.statusDnd, icon: 'ellipse' },
+  { label: STRINGS.common.statusOffline, color: COLORS.statusOffline, icon: 'ellipse' },
 ];
 
 const resolveInitialStatus = (rawStatus?: string): string => {
   if (!rawStatus) {
-    return 'Online';
+    return STRINGS.common.statusOnline;
   }
   const matched = STATUS_OPTIONS.find(
     opt => opt.label.toLowerCase() === rawStatus.trim().toLowerCase(),
@@ -61,7 +62,9 @@ const resolveInitialStatus = (rawStatus?: string): string => {
   if (matched) {
     return matched.label;
   }
-  return rawStatus.toLowerCase().startsWith('last seen') ? 'Offline' : 'Online';
+  return rawStatus.toLowerCase().startsWith('last seen')
+    ? STRINGS.common.statusOffline
+    : STRINGS.common.statusOnline;
 };
 
 const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -82,6 +85,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
     userImage ?? null,
   );
   const [imageModalVisible, setImageModalVisible] = useState(false);
+  const pendingImageActionRef = useRef<(() => Promise<void>) | null>(null);
   const [focusedField, setFocusedField] = useState<'name' | 'phone' | null>(
     null,
   );
@@ -116,8 +120,8 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
       }
     } else if (result.errorCode) {
       Alert.alert(
-        'Gallery Error',
-        result.errorMessage || 'Unable to select image.',
+        STRINGS.profile.galleryErrorTitle,
+        result.errorMessage || STRINGS.profile.galleryErrorFallback,
       );
     }
   };
@@ -137,8 +141,8 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
       }
     } else if (result.errorCode) {
       Alert.alert(
-        'Camera Error',
-        result.errorMessage || 'Unable to take photo.',
+        STRINGS.profile.cameraErrorTitle,
+        result.errorMessage || STRINGS.profile.cameraErrorFallback,
       );
     }
   };
@@ -147,14 +151,30 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
     setImageModalVisible(true);
   };
 
+  const runAfterModalClose = (action: () => Promise<void>) => {
+    if (Platform.OS === 'ios') {
+      pendingImageActionRef.current = action;
+      setImageModalVisible(false);
+    } else {
+      setImageModalVisible(false);
+      setTimeout(() => {
+        action();
+      }, 250);
+    }
+  };
+
+  const handleModalDismiss = () => {
+    const action = pendingImageActionRef.current;
+    pendingImageActionRef.current = null;
+    action?.();
+  };
+
   const handleTakePhoto = () => {
-    setImageModalVisible(false);
-    openCamera();
+    runAfterModalClose(openCamera);
   };
 
   const handleChooseFromGallery = () => {
-    setImageModalVisible(false);
-    openGallery();
+    runAfterModalClose(openGallery);
   };
 
   const handleRemovePhoto = () => {
@@ -171,7 +191,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
       image: profileImage,
     });
 
-    Alert.alert('Success', 'Profile updated successfully.');
+    Alert.alert(STRINGS.profile.successTitle, STRINGS.profile.successMessage);
   };
 
   return (
@@ -193,7 +213,9 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
           />
         </TouchableOpacity>
 
-        <Text style={ProfileStyles.headerTitle}>My Profile</Text>
+        <Text style={ProfileStyles.headerTitle}>
+          {STRINGS.profile.headerTitle}
+        </Text>
 
         <View style={ProfileStyles.headerSpacer} />
       </View>
@@ -256,10 +278,14 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <View style={ProfileStyles.cardWrapper}>
 
             <View style={ProfileStyles.card}>
-              <Text style={ProfileStyles.sectionTitle}>Account Details</Text>
+              <Text style={ProfileStyles.sectionTitle}>
+                {STRINGS.profile.accountDetailsTitle}
+              </Text>
 
               <View style={ProfileStyles.fieldGroup}>
-                <Text style={ProfileStyles.inputLabel}>Full Name</Text>
+                <Text style={ProfileStyles.inputLabel}>
+                  {STRINGS.profile.fullNameLabel}
+                </Text>
                 <View
                   style={[
                     ProfileStyles.inputRow,
@@ -273,7 +299,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <TextInputField
                     value={name}
                     onChangeText={setName}
-                    placeholder="Enter your name"
+                    placeholder={STRINGS.profile.fullNamePlaceholder}
                     onFocus={() => setFocusedField('name')}
                     onBlur={() => setFocusedField(null)}
                   />
@@ -281,7 +307,9 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </View>
 
               <View style={ProfileStyles.fieldGroup}>
-                <Text style={ProfileStyles.inputLabel}>Email Address</Text>
+                <Text style={ProfileStyles.inputLabel}>
+                  {STRINGS.profile.emailLabel}
+                </Text>
                 <View
                   style={[
                     ProfileStyles.inputRow,
@@ -299,7 +327,9 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </View>
 
               <View style={ProfileStyles.fieldGroupLast}>
-                <Text style={ProfileStyles.inputLabel}>Phone Number</Text>
+                <Text style={ProfileStyles.inputLabel}>
+                  {STRINGS.profile.phoneLabel}
+                </Text>
                 <View
                   style={[
                     ProfileStyles.inputRow,
@@ -313,7 +343,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <TextInputField
                     value={phone}
                     onChangeText={setPhone}
-                    placeholder="Enter phone number"
+                    placeholder={STRINGS.profile.phonePlaceholder}
                     keyboardType="phone-pad"
                     onFocus={() => setFocusedField('phone')}
                     onBlur={() => setFocusedField(null)}
@@ -326,7 +356,9 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
           {/* Account Status Card */}
           <View style={ProfileStyles.cardWrapper}>
             <View style={ProfileStyles.card}>
-              <Text style={ProfileStyles.sectionTitle}>Account Status</Text>
+              <Text style={ProfileStyles.sectionTitle}>
+                {STRINGS.profile.accountStatusTitle}
+              </Text>
 
               <View style={ProfileStyles.statusList}>
                 {STATUS_OPTIONS.map(item => {
@@ -379,14 +411,16 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
               onPress={handleSave}
               activeOpacity={0.85}>
 
-              <Text style={ProfileStyles.saveButtonText}>Save Changes</Text>
+              <Text style={ProfileStyles.saveButtonText}>
+                {STRINGS.profile.saveChangesButton}
+              </Text>
             </TouchableOpacity>
           </LinearGradient>
 
           {/* Footer */}
           <View style={ProfileStyles.footer}>
             <Text style={ProfileStyles.encryptionNote}>
-              @2026 . NRNST Tech Pvt. Ltd. All rights reserved.
+              {STRINGS.common.copyright}
             </Text>
           </View>
         </ScrollView>
@@ -396,6 +430,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({
       <ProfilePictureModal
         visible={imageModalVisible}
         onClose={() => setImageModalVisible(false)}
+        onDismiss={handleModalDismiss}
         onTakePhoto={handleTakePhoto}
         onChooseFromGallery={handleChooseFromGallery}
         onRemovePhoto={handleRemovePhoto}
