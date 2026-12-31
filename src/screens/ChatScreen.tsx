@@ -46,7 +46,7 @@ import {
   pickMediaAttachment,
 } from '../utills/chatHelpers';
 import { COLORS } from '../utills/color/color';
-import { ms } from '../utills/measurements.design';
+import { ms, ws } from '../utills/measurements.design';
 import { STRINGS } from '../utills/common/strings';
 import { useWebRTCCall } from '../utills/useWebRTCCall';
 import { Contact } from './HomeScreen';
@@ -248,18 +248,29 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
     [styles.tickContainer],
   );
 
+  const handlePressMessage = useCallback(
+    (_context?: unknown, message?: unknown) => {
+      hideEmojiKeyboard();
+      const chatMessage = message as ChatMessage | undefined;
+      if (chatMessage?.attachment) {
+        setViewingAttachment(chatMessage.attachment);
+      }
+    },
+    [hideEmojiKeyboard],
+  );
+
   const renderBubble = useCallback(
     (props: BubbleProps<ChatMessage>) => (
       <Bubble
         {...props}
-        onPressMessage={hideEmojiKeyboard}
+        onPressMessage={handlePressMessage}
         renderCustomView={renderCustomView}
         renderTicks={renderTicks}
         wrapperStyle={{ left: styles.bubbleLeft, right: styles.bubbleRight }}
         textStyle={{ left: styles.bubbleTextLeft, right: styles.bubbleTextRight }}
       />
     ),
-    [hideEmojiKeyboard, renderCustomView, renderTicks, styles],
+    [handlePressMessage, renderCustomView, renderTicks, styles],
   );
 
   const renderActions = useCallback(
@@ -268,7 +279,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
         style={styles.plusButton}
         onPress={() => setPickerVisible(true)}
         activeOpacity={0.75}>
-        <Ionicons name="add" size={ms(22)} color={COLORS.customColorFirst} />
+        <Ionicons name="add" size={ws(24)} color={COLORS.backgroundWhite} />
       </TouchableOpacity>
     ),
     [styles.plusButton],
@@ -360,7 +371,7 @@ const ChatScreen: React.FC<ChatScreenProps> = ({
           darkTheme={CHAT_THEME}
           icons={CHAT_ICONS}
           emojiKeyboard={emojiKeyboardConfig}
-          onPressMessage={hideEmojiKeyboard}
+          onPressMessage={handlePressMessage}
           renderWallpaper={null}
           listProps={CHAT_LIST_PROPS}
           messagesContainerStyle={styles.messagesContainer}

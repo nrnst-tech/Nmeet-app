@@ -157,6 +157,10 @@ export const STRINGS = {
       `${name} has been saved to your File Manager.`,
     downloadErrorTitle: 'Download Failed',
     downloadErrorMessage: 'Unable to save file to File Manager.',
+    alreadyDownloadedTitle: 'Already Downloaded',
+    alreadyDownloadedMessage: (name: string) =>
+      `${name} is already downloaded. Do you want to download it again?`,
+    downloadAgainButton: 'Download Again',
   },
 
   navigation: {

@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Image,
   Modal,
   Pressable,
@@ -10,6 +11,13 @@ import {
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Video, {
+  OnLoadData,
+  OnProgressData,
+  OnVideoErrorData,
+  VideoRef,
+  ViewType,
+} from 'react-native-video';
 import { MediaStream, RTCView } from 'react-native-webrtc';
 import CommonBackground from '../customComponents/ScreenWrapper';
 import { createChatStyles } from '../styles/ChatStyles';
@@ -27,6 +35,149 @@ export interface ChatModalAttachment {
   mimeType?: string;
   size?: number;
 }
+
+const formatVideoTime = (seconds: number): string => {
+  const safe = Math.max(0, Math.floor(seconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+};
+
+const InlineVideoPlayer: React.FC<{
+  uri: string;
+  styles: ChatModalStyles;
+  autoPlay?: boolean;
+}> = ({ uri, styles, autoPlay = false }) => {
+  const videoRef = useRef<VideoRef>(null);
+  const hasEndedRef = useRef(false);
+  const [isPaused, setIsPaused] = useState(!autoPlay);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  useEffect(() => {
+    hasEndedRef.current = false;
+    setIsPaused(!autoPlay);
+    setIsLoading(true);
+    setErrorMessage('');
+    setCurrentTime(0);
+    setDuration(0);
+  }, [uri, autoPlay]);
+
+  const handleLoad = (data: OnLoadData) => {
+    setIsLoading(false);
+    setErrorMessage('');
+    setDuration(data.duration || 0);
+  };
+
+  const handleReadyForDisplay = () => {
+    setIsLoading(false);
+  };
+
+  const handleProgress = (data: OnProgressData) => {
+    setCurrentTime(data.currentTime || 0);
+  };
+
+  const handleEnd = () => {
+    hasEndedRef.current = true;
+    setIsPaused(true);
+    setCurrentTime(duration);
+  };
+
+  const handleError = (error: OnVideoErrorData) => {
+    setIsLoading(false);
+    setIsPaused(true);
+    setErrorMessage(
+      error?.error?.errorString || 'Unable to play this video.',
+    );
+    console.warn('[InlineVideoPlayer] Video playback error:', error);
+  };
+
+  const togglePlayPause = () => {
+    if (errorMessage) {
+      return;
+    }
+    if (hasEndedRef.current) {
+      hasEndedRef.current = false;
+      setCurrentTime(0);
+      videoRef.current?.seek(0);
+      setIsPaused(false);
+      return;
+    }
+    setIsPaused(prev => !prev);
+  };
+
+  const progressPercent =
+    duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
+  return (
+    <View style={styles.viewerImageContainer}>
+      <Video
+        ref={videoRef}
+        source={{ uri }}
+        style={styles.viewerVideo}
+        resizeMode="contain"
+        viewType={ViewType.TEXTURE}
+        controls={false}
+        muted={false}
+        volume={1.0}
+        ignoreSilentSwitch="ignore"
+        playInBackground={false}
+        playWhenInactive={false}
+        paused={isPaused}
+        repeat={false}
+        onLoad={handleLoad}
+        onReadyForDisplay={handleReadyForDisplay}
+        onBuffer={({ isBuffering }) => setIsLoading(isBuffering)}
+        onProgress={handleProgress}
+        onEnd={handleEnd}
+        onError={handleError}
+      />
+
+      <TouchableOpacity
+        style={styles.videoCenterOverlay}
+        onPress={togglePlayPause}
+        activeOpacity={0.85}>
+        {errorMessage ? (
+          <Text style={styles.videoErrorText}>{errorMessage}</Text>
+        ) : isLoading ? (
+          <ActivityIndicator size="large" color={COLORS.white} />
+        ) : isPaused ? (
+          <View style={styles.videoPlayPauseCircle}>
+            <Ionicons name="play" size={ms(28)} color={COLORS.white} />
+          </View>
+        ) : null}
+      </TouchableOpacity>
+
+      <View style={styles.videoControlsBar}>
+        <TouchableOpacity
+          style={styles.videoControlToggle}
+          onPress={togglePlayPause}
+          activeOpacity={0.8}>
+          <Ionicons
+            name={isPaused ? 'play' : 'pause'}
+            size={ms(16)}
+            color={COLORS.white}
+          />
+        </TouchableOpacity>
+
+        <View style={styles.videoProgressTrack}>
+          <View
+            style={[
+              styles.videoProgressFill,
+              { width: `${progressPercent}%` },
+            ]}
+          />
+        </View>
+
+        <Text style={styles.videoTimeText}>
+          {formatVideoTime(currentTime)} / {formatVideoTime(duration)}
+        </Text>
+      </View>
+    </View>
+  );
+};
 
 export interface AttachmentPickerModalProps {
   visible: boolean;
@@ -179,9 +330,11 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
               <Image
                 source={{ uri: attachment.uri }}
                 style={styles.viewerImage}
-                resizeMode="center"
+                resizeMode="cover"
               />
             </View>
+          ) : attachment?.type === 'video' ? (
+            <InlineVideoPlayer uri={attachment.uri} styles={styles} autoPlay />
           ) : (
             <View style={styles.previewFileBox}>
               <LinearGradient
@@ -190,11 +343,7 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
                 end={{ x: 1, y: 1 }}
                 style={styles.previewFileBadge}>
                 <Ionicons
-                  name={
-                    attachment?.type === 'video'
-                      ? 'videocam-outline'
-                      : 'document-text-outline'
-                  }
+                  name="document-text-outline"
                   size={ms(28)}
                   color={COLORS.onGradient}
                 />
@@ -294,9 +443,11 @@ export const AttachmentViewerModal: React.FC<AttachmentViewerModalProps> = ({
               <Image
                 source={{ uri: attachment.uri }}
                 style={styles.viewerImage}
-                resizeMode="center"
+                resizeMode="cover"
               />
             </View>
+          ) : attachment?.type === 'video' ? (
+            <InlineVideoPlayer uri={attachment.uri} styles={styles} autoPlay />
           ) : (
             <View style={styles.previewFileBox}>
               <LinearGradient
@@ -305,11 +456,7 @@ export const AttachmentViewerModal: React.FC<AttachmentViewerModalProps> = ({
                 end={{ x: 1, y: 1 }}
                 style={styles.previewFileBadge}>
                 <Ionicons
-                  name={
-                    attachment?.type === 'video'
-                      ? 'videocam-outline'
-                      : 'document-text-outline'
-                  }
+                  name="document-text-outline"
                   size={ms(28)}
                   color={COLORS.onGradient}
                 />
@@ -318,9 +465,7 @@ export const AttachmentViewerModal: React.FC<AttachmentViewerModalProps> = ({
                 {attachment?.name}
               </Text>
               <Text style={styles.previewFileMeta}>
-                {attachment?.type === 'video'
-                  ? STRINGS.chat.attachmentVideo
-                  : STRINGS.chat.attachmentDocument}
+                {STRINGS.chat.attachmentDocument}
                 {attachment?.size
                   ? ` • ${formatFileSize(attachment.size)}`
                   : ''}

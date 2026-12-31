@@ -511,7 +511,7 @@ const styles = StyleSheet.create({
   cardWrapper: {
     borderRadius: ws(20),
     overflow: 'hidden',
-    backgroundColor: COLORS.loginBackground,
+    // backgroundColor: COLORS.loginBackground,
 
     ...Platform.select({
       ios: {

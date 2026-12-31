@@ -13,6 +13,7 @@ import { Contact } from '../screens/HomeScreen';
 import { createChatStyles } from '../styles/ChatStyles';
 import { COLORS } from './color/color';
 import { ms } from './measurements.design';
+import { storage, STORAGE_KEYS } from './storage';
 import { STRINGS } from './common/strings';
 
 export type AttachmentType = 'image' | 'video' | 'document';
@@ -154,7 +155,34 @@ export const pickDocumentAttachment =
     }
   };
 
-export const downloadAttachmentToFileManager = async (
+const getDownloadKey = (attachment: ChatAttachment): string =>
+  `${attachment.uri}::${attachment.name}`;
+
+const loadDownloadedKeys = async (): Promise<Set<string>> => {
+  const raw = await storage.getItem(STORAGE_KEYS.DOWNLOADED_FILES);
+  if (!raw) {
+    return new Set();
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+};
+
+const markAttachmentDownloaded = async (
+  attachment: ChatAttachment,
+): Promise<void> => {
+  const keys = await loadDownloadedKeys();
+  keys.add(getDownloadKey(attachment));
+  await storage.setItem(
+    STORAGE_KEYS.DOWNLOADED_FILES,
+    JSON.stringify(Array.from(keys)),
+  );
+};
+
+const performSaveAttachment = async (
   attachment: ChatAttachment,
 ): Promise<boolean> => {
   try {
@@ -168,6 +196,7 @@ export const downloadAttachmentToFileManager = async (
       Alert.alert(STRINGS.chat.downloadErrorTitle, saved.error);
       return false;
     }
+    await markAttachmentDownloaded(attachment);
     Alert.alert(
       STRINGS.chat.downloadSuccessTitle,
       STRINGS.chat.downloadSuccessMessage(saved?.name || attachment.name),
@@ -183,6 +212,36 @@ export const downloadAttachmentToFileManager = async (
     );
     return false;
   }
+};
+
+export const downloadAttachmentToFileManager = async (
+  attachment: ChatAttachment,
+): Promise<boolean> => {
+  const downloadedKeys = await loadDownloadedKeys();
+  if (downloadedKeys.has(getDownloadKey(attachment))) {
+    return new Promise(resolve => {
+      Alert.alert(
+        STRINGS.chat.alreadyDownloadedTitle,
+        STRINGS.chat.alreadyDownloadedMessage(attachment.name),
+        [
+          {
+            text: STRINGS.common.cancel,
+            style: 'cancel',
+            onPress: () => resolve(false),
+          },
+          {
+            text: STRINGS.chat.downloadAgainButton,
+            onPress: async () => {
+              const ok = await performSaveAttachment(attachment);
+              resolve(ok);
+            },
+          },
+        ],
+      );
+    });
+  }
+
+  return performSaveAttachment(attachment);
 };
 
 export const ChatHeader: React.FC<{
